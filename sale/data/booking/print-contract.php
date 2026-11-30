@@ -413,15 +413,28 @@ if(is_null($output)) {
     /*
         retrieve contact for booking
     */
-    $contact_name = '';
+    $contract_contact = null;
+    $booking_contact = null;
+    $other_contacts = [];
     foreach($booking['contacts_ids'] as $contact) {
-        if(strlen($values['contact_name']) == 0 || $contact['type'] == 'booking') {
-            // overwrite data of customer with contact info
-
-            $values['contact_name'] = str_replace(["Dr", "Ms", "Mrs", "Mr", "Pr"], ["Dr", "Melle", "Mme", "Mr", "Pr"], $contact['partner_identity_id']['title']) . ' ' . $contact['partner_identity_id']['display_name'];
-            $values['contact_phone'] = (strlen($contact['partner_identity_id']['phone']))?$contact['partner_identity_id']['phone']:$contact['partner_identity_id']['mobile'];
-            $values['contact_email'] = $contact['partner_identity_id']['email'];
+        switch($contact['type']) {
+            case 'contract':
+                $contract_contact = $contact;
+                break;
+            case 'booking':
+                $booking_contact = $contact;
+                break;
+            default:
+                $other_contacts[] = $contact;
+                break;
         }
+    }
+
+    $contact = $contract_contact ?? ($booking_contact ?? ($other_contacts[0] ?? null));
+    if(!is_null($contact)) {
+        $values['contact_name'] = str_replace(["Dr", "Ms", "Mrs", "Mr", "Pr"], ["Dr", "Melle", "Mme", "Mr", "Pr"], $contact['partner_identity_id']['title']) . ' ' . $contact['partner_identity_id']['display_name'];
+        $values['contact_phone'] = (strlen($contact['partner_identity_id']['phone'])) ? $contact['partner_identity_id']['phone'] : $contact['partner_identity_id']['mobile'];
+        $values['contact_email'] = $contact['partner_identity_id']['email'];
     }
 
     /*
