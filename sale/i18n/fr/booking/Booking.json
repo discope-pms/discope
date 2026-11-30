@@ -223,18 +223,37 @@
             "help": ""
         },
         "payment_reference": {
-            "label": "Communictation structurée",
-            "description": "Référence bancaire (SCOR/VCS) assocociée à la réservation.",
+            "label": "Communication structurée",
+            "description": "Référence bancaire (SCOR/VCS) associée à la réservation.",
             "help": ""
         },
         "display_payment_reference": {
-            "label": "Communictation structurée",
-            "description": "Référence bancaire (SCOR/VCS) assocociée à la réservation.",
+            "label": "Communication structurée",
+            "description": "Référence bancaire (SCOR/VCS) associée à la réservation.",
             "help": ""
         },
         "date_expiry": {
             "label": "Date d'expiration",
             "description": "Date d'expiration de l'option.",
+            "help": ""
+        },
+        "guest_list_id": {
+            "label": "Liste d'hôtes",
+            "description": "Information sur les hôtes.",
+            "help": "Complétée par le client."
+        },
+        "guest_list_status": {
+            "label": "Status liste d'hôtes",
+            "description": "Le status de complétion de la liste des hôtes.",
+            "help": "",
+            "selection": {
+                "pending": "En attente",
+                "sent": "Expédié"
+            }
+        },
+        "guest_list_items_ids": {
+            "label": "Les hôtes de la réservation.",
+            "description": "Les informations sur les hôtes de la réservation.",
             "help": ""
         }
     },

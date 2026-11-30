@@ -565,6 +565,13 @@ class Booking extends Model {
                 'description'       => 'Guest list associated to booking.'
             ],
 
+            'guest_list_status' => [
+                'type'              => 'computed',
+                'result_type'       => 'boolean',
+                'store'             => false,
+                'relation'          => ['guest_list_id' => 'status']
+            ],
+
             'guest_list_items_ids' => [
                 'type'              => 'one2many',
                 'foreign_object'    => 'sale\booking\GuestListItem',

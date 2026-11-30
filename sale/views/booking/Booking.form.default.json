@@ -605,11 +605,18 @@
                                                 "type": "field",
                                                 "label": "Customer",
                                                 "value": "customer_identity_id",
-                                                "width": "100%",
+                                                "width": "66%",
                                                 "widget": {
                                                     "domain": ["id", ">", 4],
                                                     "limit": 8
                                                 }
+                                            },
+                                            {
+                                                "type": "field",
+                                                "label": "Guestlist status",
+                                                "value": "guest_list_status",
+                                                "width": "33%",
+                                                "visible": ["status", "not in", ["quote", "option"]]
                                             },
                                             {
                                                 "type": "field",
