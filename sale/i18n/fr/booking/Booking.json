@@ -243,8 +243,8 @@
             "help": "Complétée par le client."
         },
         "guest_list_status": {
-            "label": "Status liste d'hôtes",
-            "description": "Le status de complétion de la liste des hôtes.",
+            "label": "Statut liste d'hôtes",
+            "description": "Le statut de complétion de la liste des hôtes.",
             "help": "",
             "selection": {
                 "pending": "En attente",
