@@ -62,6 +62,24 @@ list($params, $providers) = eQual::announce([
  */
 ['context' => $context, 'orm' => $orm] = $providers;
 
+/**
+ * Methods
+ */
+
+$getLineNbPers = function($group, $line) {
+    if($line['product_id'] && $line['product_id']['has_age_range'] && !($group['has_pack'] && $group['pack_id']['has_age_range'])) {
+        foreach($group['age_range_assignments_ids'] as $assignment) {
+            if($assignment['age_range_id'] == $line['product_id']['age_range_id']) {
+                return $assignment['qty'];
+            }
+        }
+    }
+    return $group['nb_pers'];
+};
+
+/**
+ * Action
+ */
 
 // read BookingLineGroup object
 $group = BookingLineGroup::id($params['id'])
@@ -115,12 +133,33 @@ if($params['qty'] < 0) {
     For each line, remember initial resulting qty_vars (independent from nb_pers and qty), false means "no change"
 */
 $map_booking_lines_qty_vars = [];
-$bookingLineGroup = BookingLineGroup::id($params['id'])->read(['nb_pers', 'booking_lines_ids' => ['qty_accounting_method', 'qty', 'qty_vars']])->first();
-$original_nb_pers = $bookingLineGroup['nb_pers'];
+$qty_vars_fields = [
+    'nb_pers',
+    'has_pack',
+    'pack_id' => [
+        'has_age_range'
+    ],
+    'age_range_assignments_ids' => [
+        'age_range_id',
+        'qty'
+    ],
+    'booking_lines_ids' => [
+        'qty_accounting_method',
+        'qty_vars',
+        'product_id' => [
+            'has_age_range',
+            'age_range_id'
+        ]
+    ]
+];
+$bookingLineGroup = BookingLineGroup::id($params['id'])
+    ->read($qty_vars_fields)
+    ->first();
 foreach($bookingLineGroup['booking_lines_ids'] as $booking_line_id => $bookingLine) {
     if($bookingLine['qty_accounting_method'] !== 'person') {
         continue;
     }
+    $line_nb_pers = $getLineNbPers($bookingLineGroup, $bookingLine);
     $qty_vars = json_decode($bookingLine['qty_vars']);
     foreach($qty_vars as $i => $qty_var) {
         $qty_var = intval($qty_var);
@@ -128,7 +167,7 @@ foreach($bookingLineGroup['booking_lines_ids'] as $booking_line_id => $bookingLi
             $qty_vars[$i] = false;
         }
         else {
-            $qty_vars[$i] = $original_nb_pers + $qty_var;
+            $qty_vars[$i] = $line_nb_pers + $qty_var;
         }
     }
     $map_booking_lines_qty_vars[$booking_line_id] = $qty_vars;
@@ -204,16 +243,19 @@ $orm->enableEvents();
     #memo - qty_vars only applies for booking lines with accounting_method == 'person'
     For each line, force specific days to previously manually set value, if any
 */
-$bookingLineGroup = BookingLineGroup::id($params['id'])->read(['nb_pers', 'booking_lines_ids' => ['qty', 'qty_vars']])->first();
+$bookingLineGroup = BookingLineGroup::id($params['id'])
+    ->read($qty_vars_fields)
+    ->first();
 foreach($bookingLineGroup['booking_lines_ids'] as $booking_line_id => $bookingLine) {
     if(!isset($map_booking_lines_qty_vars[$booking_line_id])) {
         continue;
     }
+    $line_nb_pers = $getLineNbPers($bookingLineGroup, $bookingLine);
     $new_qty_vars = json_decode($bookingLine['qty_vars']);
     $qty_vars = $map_booking_lines_qty_vars[$booking_line_id];
     foreach($qty_vars as $i => $qty_var) {
         if($qty_var !== false) {
-            $new_qty_vars[$i] = $qty_var - $bookingLineGroup['nb_pers'];
+            $new_qty_vars[$i] = $qty_var - $line_nb_pers;
         }
     }
     BookingLine::id($booking_line_id)->update(['qty_vars' => json_encode($new_qty_vars)]);
