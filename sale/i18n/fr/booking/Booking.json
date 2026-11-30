@@ -242,14 +242,10 @@
             "description": "Information sur les hôtes.",
             "help": "Complétée par le client."
         },
-        "guest_list_status": {
-            "label": "Statut liste d'hôtes",
-            "description": "Le statut de complétion de la liste des hôtes.",
-            "help": "",
-            "selection": {
-                "pending": "En attente",
-                "sent": "Expédié"
-            }
+        "is_guest_list_completed": {
+            "label": "Liste d'hôtes complétée",
+            "description": "La liste d'hôtes a été complétée par le client.",
+            "help": ""
         },
         "guest_list_items_ids": {
             "label": "Les hôtes de la réservation.",

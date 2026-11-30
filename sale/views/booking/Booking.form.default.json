@@ -591,18 +591,6 @@
                                             },
                                             {
                                                 "type": "field",
-                                                "value": "center_office_id",
-                                                "width": "0%",
-                                                "visible": false
-                                            },
-                                            {
-                                                "type": "field",
-                                                "value": "organisation_id",
-                                                "width": "0%",
-                                                "visible": false
-                                            },
-                                            {
-                                                "type": "field",
                                                 "label": "Customer",
                                                 "value": "customer_identity_id",
                                                 "width": "66%",
@@ -613,40 +601,40 @@
                                             },
                                             {
                                                 "type": "field",
-                                                "label": "Guestlist status",
-                                                "value": "guest_list_status",
+                                                "label": "Guestlist completed",
+                                                "value": "is_guest_list_completed",
                                                 "width": "33%",
                                                 "visible": ["status", "not in", ["quote", "option"]]
                                             },
                                             {
                                                 "type": "field",
                                                 "value": "center_office_id",
-                                                "visible": false,
-                                                "width": "50%"
+                                                "width": "0%",
+                                                "visible": false
                                             },
                                             {
                                                 "type": "field",
                                                 "value": "organisation_id",
-                                                "visible": false,
-                                                "width": "50%"
+                                                "width": "0%",
+                                                "visible": false
                                             },
                                             {
                                                 "type": "field",
                                                 "value": "customer_id",
                                                 "visible": false,
-                                                "width": "50%"
+                                                "width": "0%"
                                             },
                                             {
                                                 "type": "field",
                                                 "value": "is_invoiced",
                                                 "visible": false,
-                                                "width": "50%"
+                                                "width": "0%"
                                             },
                                             {
                                                 "type": "field",
                                                 "value": "paid_amount",
                                                 "visible": false,
-                                                "width": "50%"
+                                                "width": "0%"
                                             }
                                         ]
                                     },

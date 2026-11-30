@@ -565,11 +565,11 @@ class Booking extends Model {
                 'description'       => 'Guest list associated to booking.'
             ],
 
-            'guest_list_status' => [
+            'is_guest_list_completed' => [
                 'type'              => 'computed',
                 'result_type'       => 'boolean',
                 'store'             => false,
-                'relation'          => ['guest_list_id' => 'status']
+                'function'          => 'calcIsGuestListCompleted'
             ],
 
             'guest_list_items_ids' => [
@@ -1247,6 +1247,16 @@ class Booking extends Model {
                 $result[$id] = null;
             }
         }
+        return $result;
+    }
+
+    protected static function calcIsGuestListCompleted($self) {
+        $result = [];
+        $self->read(['guest_list_id' => ['status']]);
+        foreach($self as $id => $booking) {
+            $result[$id] = $booking['guest_list_id'] && $booking['guest_list_id']['status'] === 'sent';
+        }
+
         return $result;
     }
 
