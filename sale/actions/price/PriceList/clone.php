@@ -92,8 +92,6 @@ $priceList = PriceList::id($params['id'])
     ->read([
         'price_list_category_id',
         'prices_ids' => [
-            'id',
-            'state',
             'price',
             'type',
             'calculation_method_id',
@@ -112,10 +110,6 @@ if(!$priceList) {
 
 $pricesToClone = [];
 foreach($priceList['prices_ids'] as $price) {
-    if($price['state'] !== 'instance') {
-        continue;
-    }
-
     if(is_null($price['product_id'])) {
         trigger_error(
             "APP::Skipping unusable price {$price['id']} while cloning price list {$params['id']}.",
