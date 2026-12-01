@@ -42,18 +42,10 @@ use sale\booking\Consumption;
  */
 ['context' => $context, 'orm' => $orm, 'adapt' => $dap] = $providers;
 
-// #memo - this is a workaround to handle the change of logic between 'adapt' as DataAdapter (equal1.0) or DataAdapterProvider (equal2.0)
-if(is_a($dap, 'equal\data\DataAdapter')) {
-    $adapter = $dap;
-}
-else {
-    /** @var \equal\data\adapt\DataAdapter */
-    $adapter = $dap->get('json');
-}
+/** @var \equal\data\adapt\DataAdapterJson */
+$adapter = $dap->get('json');
+
 $adaptOut = function($value, $type) use (&$adapter) {
-    if(is_a($adapter, 'equal\data\DataAdapter')) {
-        return $adapter->adapt($value, $type, 'txt', 'php');
-    }
     return $adapter->adaptOut($value, $type);
 };
 

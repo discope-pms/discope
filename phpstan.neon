@@ -1,4 +1,7 @@
 parameters:
+    excludePaths:
+        - ../packages/discope/init/packages/core/classes/setting/Setting.class.php
+        - ../packages/discope/init/packages/core/classes/setting/SettingValue.class.php
     paths:
         - ../packages/calendar
         - ../packages/communication

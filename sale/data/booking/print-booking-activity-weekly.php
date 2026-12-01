@@ -244,7 +244,6 @@ try {
 
     $twig = new TwigEnvironment($loader);
 
-    /**  @var $extension ExtensionInterface **/
     $extension  = new IntlExtension();
     $twig->addExtension($extension);
 

@@ -174,11 +174,9 @@ if($sojourn) {
     $children_ids = $booking_assigned_rental_units_ids;
     for($i = 0; $i < 2; ++$i) {
         $units = RentalUnit::ids($children_ids)->read(['parent_id', 'can_partial_rent'])->get();
-        if($units > 0) {
-            foreach($units as $uid => $unit) {
-                if($unit['parent_id'] > 0) {
-                    $map_rental_units_ids_to_remove[(int)$unit['parent_id']] = true;
-                }
+        foreach($units as $uid => $unit) {
+            if($unit['parent_id'] > 0) {
+                $map_rental_units_ids_to_remove[(int)$unit['parent_id']] = true;
             }
         }
     }
@@ -186,12 +184,10 @@ if($sojourn) {
     $parents_ids = $booking_assigned_rental_units_ids;
     for($i = 0; $i < 2; ++$i) {
         $units = RentalUnit::ids($parents_ids)->read(['children_ids'])->get();
-        if($units > 0) {
-            foreach($units as $uid => $unit) {
-                if(count($unit['children_ids'])) {
-                    foreach($unit['children_ids'] as $uid) {
-                        $map_rental_units_ids_to_remove[(int)$uid] = true;
-                    }
+        foreach($units as $uid => $unit) {
+            if(count($unit['children_ids'])) {
+                foreach($unit['children_ids'] as $uid) {
+                    $map_rental_units_ids_to_remove[(int)$uid] = true;
                 }
             }
         }

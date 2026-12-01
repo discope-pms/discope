@@ -66,7 +66,7 @@ class PosProduct extends Product {
         if($products > 0 && count($products)) {
             foreach($products as $id => $product) {
                 $centers_ids = array_map(function ($a) {return $a['center_id']; }, (array) $product['product_model_id.groups_ids.center_id']);
-                if(array_intersect($centers_ids, $user['centers_ids']) <= 0) {
+                if(count(array_intersect($centers_ids, $user['centers_ids'])) <= 0) {
                     return ['id' => ['missing_permission' => 'PoS Products can only be updated by users assigned to the same Center.']];
                 }
             }
@@ -100,8 +100,8 @@ class PosProduct extends Product {
         if($products > 0 && count($products)) {
             foreach($products as $id => $product) {
                 $centers_ids = array_map(function ($a) {return $a['center_id']; }, (array) $product['product_model_id.groups_ids.center_id']);
-                if(array_intersect($centers_ids, $user['centers_ids']) <= 0) {
-                    return ['id' => ['missing_permission' => 'PoS Products can only be deelted by users assigned to the same Center.']];
+                if(count(array_intersect($centers_ids, $user['centers_ids'])) <= 0) {
+                    return ['id' => ['missing_permission' => 'PoS Products can only be deleted by users assigned to the same Center.']];
                 }
             }
         }

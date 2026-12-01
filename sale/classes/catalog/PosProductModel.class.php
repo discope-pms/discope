@@ -87,7 +87,7 @@ class PosProductModel extends ProductModel {
         if($product_models > 0 && count($product_models)) {
             foreach($product_models as $id => $product) {
                 $centers_ids = array_map(function ($a) {return $a['center_id']; }, (array) $product['groups_ids.center_id']);
-                if(array_intersect($centers_ids, $user['centers_ids']) <= 0) {
+                if(count(array_intersect($centers_ids, $user['centers_ids'])) <= 0) {
                     return ['id' => ['missing_permission' => 'PoS Products can only be updated by users assigned to the same Center.']];
                 }
             }
@@ -122,7 +122,7 @@ class PosProductModel extends ProductModel {
         if($product_models > 0 && count($product_models)) {
             foreach($product_models as $id => $product) {
                 $centers_ids = array_map(function ($a) {return $a['center_id']; }, (array) $product['groups_ids.center_id']);
-                if(array_intersect($centers_ids, $user['centers_ids']) <= 0) {
+                if(count(array_intersect($centers_ids, $user['centers_ids'])) <= 0) {
                     return ['id' => ['missing_permission' => 'PoS Products Models can only be deleted by users assigned to the same Center.']];
                 }
             }

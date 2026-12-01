@@ -98,16 +98,6 @@ class BookingLine extends \sale\booking\BookingLine {
         return parent::cancreate($om, $values, $lang);
     }
 
-    /**
-     * Check whether an object can be updated, and perform some additional operations if necessary.
-     * This method can be overridden to define a more precise set of tests.
-     *
-     * @param  object   $om         ObjectManager instance.
-     * @param  array    $ids       List of objects identifiers.
-     * @param  array    $values     Associative array holding the new values to be assigned.
-     * @param  string   $lang       Language in which multilang fields are being updated.
-     * @return array    Returns an associative array mapping fields with their error messages. An empty array means that object has been successfully processed and can be updated.
-     */
     public static function canupdate($self, $values, $lang='en') {
 
         // handle exceptions for fields that can always be updated

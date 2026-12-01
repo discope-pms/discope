@@ -2150,6 +2150,8 @@ class BookingLineGroup extends Model {
                     if(strpos($schedule_default_value, ':')) {
                         $parts = explode('-', $schedule_default_value);
                         list($hour_from, $minute_from) = explode(':', $parts[0]);
+                        $hour_from = (int) $hour_from;
+                        $minute_from = (int) $minute_from;
                         list($hour_to, $minute_to) = [$hour_from+1, $minute_from];
                         if(count($parts) > 1) {
                             list($hour_to, $minute_to) = explode(':', $parts[1]);
@@ -2400,6 +2402,8 @@ class BookingLineGroup extends Model {
                             if(strpos($schedule_default_value, ':')) {
                                 $parts = explode('-', $schedule_default_value);
                                 list($hour_from, $minute_from) = explode(':', $parts[0]);
+                                $hour_from = (int) $hour_from;
+                                $minute_from = (int) $minute_from;
                                 list($hour_to, $minute_to) = [$hour_from+1, $minute_from];
                                 if(count($parts) > 1) {
                                     list($hour_to, $minute_to) = explode(':', $parts[1]);
@@ -3732,9 +3736,9 @@ class BookingLineGroup extends Model {
                     if(strlen($schedule)) {
                         $times = explode('-', $schedule);
                         $parts = explode(':', $times[0]);
-                        $schedule_from = ($parts[0] * 3600) + ($parts[1] * 60);
+                        $schedule_from = ((int) $parts[0] * 3600) + ((int) $parts[1] * 60);
                         $parts = explode(':', $times[1]);
-                        $schedule_to = ($parts[0] * 3600) + ($parts[1] * 60);
+                        $schedule_to = ((int) $parts[0] * 3600) + ((int) $parts[1] * 60);
                         // update the parent group schedule
                         $om->update(self::getType(), $id, ['time_from' => $schedule_from, 'time_to' => $schedule_to]);
                         break;

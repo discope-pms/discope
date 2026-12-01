@@ -104,7 +104,7 @@ jobs:
       # support is used by Kaleo, init needed for consistency check but package not mandatory to Discope
       - run: php run.php --do=init_package --package=support --ignore_platform=true --import=false
       # run static analysis
-      - run: ~/repo/vendor/bin/phpstan analyse --no-progress --level=1 --memory-limit=-1 --configuration=packages/phpstan.neon
+      - run: ~/repo/vendor/bin/phpstan analyse --no-progress --level=2 --memory-limit=-1 --configuration=packages/phpstan.neon
       # run package consistency check
       - run: php run.php --do=test_package-consistency --level=error --package=calendar
       - run: php run.php --do=test_package-consistency --level=error --package=communication
@@ -344,7 +344,7 @@ jobs:
       # support is used by Kaleo, init needed for consistency check but package not mandatory to Discope
       - run: php run.php --do=init_package --package=support --ignore_platform=true --import=false
       # run static analysis
-      - run: ~/repo/vendor/bin/phpstan analyse --no-progress --level=1 --memory-limit=-1 --configuration=packages/phpstan.neon
+      - run: ~/repo/vendor/bin/phpstan analyse --no-progress --level=2 --memory-limit=-1 --configuration=packages/phpstan.neon
       # Run package consistency check
       - run: php run.php --do=test_package-consistency --level=error --package=calendar
       - run: php run.php --do=test_package-consistency --level=error --package=communication

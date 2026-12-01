@@ -187,7 +187,7 @@ class BookingLineGroup extends \sale\booking\BookingLineGroup {
      * This method can be overridden to define a more precise set of tests.
      *
      * @param  \equal\orm\ObjectManager     $om         ObjectManager instance.
-     * @param  array                        $oids       List of objects identifiers.
+     * @param  array                        $ids        List of objects identifiers.
      * @return boolean  Returns true if the object can be deleted, or false otherwise.
      */
     public static function candelete($om, $ids) {
@@ -206,7 +206,7 @@ class BookingLineGroup extends \sale\booking\BookingLineGroup {
      * Hook invoked before object deletion for performing object-specific additional operations.
      *
      * @param  \equal\orm\ObjectManager     $om         ObjectManager instance.
-     * @param  array                        $oids       List of objects identifiers.
+     * @param  array                        $ids        List of objects identifiers.
      * @return void
      */
     public static function ondelete($om, $ids) {
@@ -431,6 +431,8 @@ class BookingLineGroup extends \sale\booking\BookingLineGroup {
                     if(strpos($schedule_default_value, ':')) {
                         $parts = explode('-', $schedule_default_value);
                         list($hour_from, $minute_from) = explode(':', $parts[0]);
+                        $hour_from = (int) $hour_from;
+                        $minute_from = (int) $minute_from;
                         list($hour_to, $minute_to) = [$hour_from+1, $minute_from];
                         if(count($parts) > 1) {
                             list($hour_to, $minute_to) = explode(':', $parts[1]);
@@ -596,6 +598,8 @@ class BookingLineGroup extends \sale\booking\BookingLineGroup {
                         if(strpos($schedule_default_value, ':')) {
                             $parts = explode('-', $schedule_default_value);
                             list($hour_from, $minute_from) = explode(':', $parts[0]);
+                            $hour_from = (int) $hour_from;
+                            $minute_from = (int) $minute_from;
                             list($hour_to, $minute_to) = [$hour_from+1, $minute_from];
                             if(count($parts) > 1) {
                                 list($hour_to, $minute_to) = explode(':', $parts[1]);

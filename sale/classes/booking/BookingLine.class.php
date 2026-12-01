@@ -935,9 +935,9 @@ class BookingLine extends Model {
                         if(strlen($schedule)) {
                             $times = explode('-', $schedule);
                             $parts = explode(':', $times[0]);
-                            $schedule_from = $parts[0]*3600 + $parts[1]*60;
+                            $schedule_from = ((int) $parts[0] * 3600) + ((int) $parts[1] * 60);
                             $parts = explode(':', $times[1]);
-                            $schedule_to = $parts[0]*3600 + $parts[1]*60;
+                            $schedule_to = ((int) $parts[0] * 3600) + ((int) $parts[1] * 60);
                             // update the parent group schedule
                             $om->update(BookingLineGroup::getType(), $line['booking_line_group_id'], ['time_from' => $schedule_from, 'time_to' => $schedule_to], $lang);
                         }
@@ -1560,10 +1560,6 @@ class BookingLine extends Model {
      *   - to remove all SPM relating to the product model if parent group does not hold a similar product anymore
      *   - to update the booking activity counters (place of activity type in sojourn)
      *   - to update the bed_linens or make_beds flag of the booking line group
-     *
-     * @param  \equal\orm\ObjectManager     $om         ObjectManager instance.
-     * @param  array                        $oids       List of objects identifiers.
-     * @return void
      */
     public static function onbeforedelete($self, $om, $ids) {
         $self->read(['booking_line_group_id', 'product_id' => ['product_model_id' => ['is_activity']]]);

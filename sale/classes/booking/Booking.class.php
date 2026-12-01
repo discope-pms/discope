@@ -1266,81 +1266,79 @@ class Booking extends Model {
      */
     public static function updateStatusFromFundings($om, $ids, $values=[], $lang='en') {
         $bookings = Booking::ids($ids)->read(['status', 'price', 'fundings_ids'])->get();
-        if($bookings > 0 && count($bookings)) {
-            foreach($bookings as $id => $booking) {
-                if($booking['status'] == 'confirmed') {
-                    $contracts_ids = $om->search(\sale\booking\Contract::getType(), [
+        foreach($bookings as $id => $booking) {
+            if($booking['status'] == 'confirmed') {
+                $contracts_ids = $om->search(\sale\booking\Contract::getType(), [
+                    ['booking_id', '=', $id],
+                    ['status', '=', 'signed']
+                ]);
+                // discard booking with non-signed contract
+                if(!$contracts_ids && count($contracts_ids) <= 0) {
+                    continue;
+                }
+                if(count($booking['fundings_ids']) == 0) {
+                    // contract signed & no funding : booking is validated
+                    $om->update(self::getType(), $id, ['status' => 'validated'], $lang);
+                }
+                // there is at least one funding
+                else {
+                    $today = time();
+                    $fundings_ids = $om->search(\sale\booking\Funding::getType(), [
                         ['booking_id', '=', $id],
-                        ['status', '=', 'signed']
+                        ['due_date', '<', $today]
                     ]);
-                    // discard booking with non-signed contract
-                    if(!$contracts_ids && count($contracts_ids) <= 0) {
-                        continue;
-                    }
-                    if(count($booking['fundings_ids']) == 0) {
-                        // contract signed & no funding : booking is validated
-                        $om->update(self::getType(), $id, ['status' => 'validated'], $lang);
-                    }
-                    // there is at least one funding
-                    else {
-                        $today = time();
-                        $fundings_ids = $om->search(\sale\booking\Funding::getType(), [
-                            ['booking_id', '=', $id],
-                            ['due_date', '<', $today]
-                        ]);
-                        // if there are fundings with passed due_date
-                        if($fundings_ids && count($fundings_ids) > 0) {
-                            $all_paid = true;
-                            $fundings = $om->read(\sale\booking\Funding::getType(), $fundings_ids, ['is_paid'], $lang);
-                            foreach($fundings as $fid => $funding) {
-                                if(!$funding['is_paid']) {
-                                    $all_paid = false;
-                                    break;
-                                }
-                            }
-                            if($all_paid) {
-                                // if all fundings with passed due date are paid : booking is validated
-                                $om->update(self::getType(), $id, ['status' => 'validated'], $lang);
+                    // if there are fundings with passed due_date
+                    if($fundings_ids && count($fundings_ids) > 0) {
+                        $all_paid = true;
+                        $fundings = $om->read(\sale\booking\Funding::getType(), $fundings_ids, ['is_paid'], $lang);
+                        foreach($fundings as $fid => $funding) {
+                            if(!$funding['is_paid']) {
+                                $all_paid = false;
+                                break;
                             }
                         }
-                        // all fundings have a due_date in the future
-                        else {
-                            $fundings_ids = $om->search(\sale\booking\Funding::getType(), [
-                                ['booking_id', '=', $id],
-                                ['is_paid', '=', true]
-                            ]);
-                            // there is at least one funding marked as paid : mark booking as validated
-                            if($fundings_ids && count($fundings_ids) > 0) {
-                                $om->update(self::getType(), $id, ['status' => 'validated'], $lang);
-                            }
+                        if($all_paid) {
+                            // if all fundings with passed due date are paid : booking is validated
+                            $om->update(self::getType(), $id, ['status' => 'validated'], $lang);
+                        }
+                    }
+                    // all fundings have a due_date in the future
+                    else {
+                        $fundings_ids = $om->search(\sale\booking\Funding::getType(), [
+                            ['booking_id', '=', $id],
+                            ['is_paid', '=', true]
+                        ]);
+                        // there is at least one funding marked as paid : mark booking as validated
+                        if($fundings_ids && count($fundings_ids) > 0) {
+                            $om->update(self::getType(), $id, ['status' => 'validated'], $lang);
                         }
                     }
                 }
-                elseif(in_array($booking['status'], ['invoiced', 'balanced', 'debit_balance', 'credit_balance'])) {
-                    // booking is candidate to status change only if it has a non-cancelled balance invoice
-                    $invoices_ids = $om->search(\sale\booking\Invoice::getType(), [['booking_id', '=', $id], ['type', '=', 'invoice'], ['is_deposit', '=', false], ['status', '=', 'invoice']]);
-                    if($invoices_ids < 0 || !count($invoices_ids)) {
-                        // target booking has not yet been invoiced : ignore match
-                        continue;
-                    }
-                    $sum = 0.0;
-                    $fundings = $om->read(\sale\booking\Funding::gettype(), $booking['fundings_ids'], ['due_amount', 'paid_amount'], $lang);
-                    foreach($fundings as $fid => $funding) {
-                        $sum += $funding['paid_amount'];
-                    }
-                    $balance = round($sum - $booking['price'], 2);
-                    if($balance < -0.01) {
-                        // an unpaid amount remains
-                        $om->update(self::getType(), $id, ['status' => 'debit_balance']);
-                    }
-                    elseif($balance > 0.01) {
-                        // a reimbursement is due
-                        $om->update(self::getType(), $id, ['status' => 'credit_balance']);
-                    }
-                    else {
-                        // everything has been paid : booking can be archived
-                        $om->update(self::getType(), $id, ['status' => 'balanced']);
-                    }
+            }
+            elseif(in_array($booking['status'], ['invoiced', 'balanced', 'debit_balance', 'credit_balance'])) {
+                // booking is candidate to status change only if it has a non-cancelled balance invoice
+                $invoices_ids = $om->search(\sale\booking\Invoice::getType(), [['booking_id', '=', $id], ['type', '=', 'invoice'], ['is_deposit', '=', false], ['status', '=', 'invoice']]);
+                if($invoices_ids < 0 || !count($invoices_ids)) {
+                    // target booking has not yet been invoiced : ignore match
+                    continue;
+                }
+                $sum = 0.0;
+                $fundings = $om->read(\sale\booking\Funding::gettype(), $booking['fundings_ids'], ['due_amount', 'paid_amount'], $lang);
+                foreach($fundings as $fid => $funding) {
+                    $sum += $funding['paid_amount'];
+                }
+                $balance = round($sum - $booking['price'], 2);
+                if($balance < -0.01) {
+                    // an unpaid amount remains
+                    $om->update(self::getType(), $id, ['status' => 'debit_balance']);
+                }
+                elseif($balance > 0.01) {
+                    // a reimbursement is due
+                    $om->update(self::getType(), $id, ['status' => 'credit_balance']);
+                }
+                else {
+                    // everything has been paid : booking can be archived
+                    $om->update(self::getType(), $id, ['status' => 'balanced']);
                 }
             }
         }
