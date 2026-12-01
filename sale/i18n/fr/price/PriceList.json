@@ -62,8 +62,8 @@
             "layout": {},
             "actions": {
                 "action.clone": {
-                    "label": "Cloner",
-                    "description": "Cloner la liste de prix et ses prix."
+                    "label": "Dupliquer",
+                    "description": "Dupliquer la liste de prix et ses prix."
                 }
             }
         },
