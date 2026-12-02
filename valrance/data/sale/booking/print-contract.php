@@ -463,7 +463,7 @@ $customer_name = substr($customer_name, 0,  65);
 $customer_short_name = substr($customer_short_name, 0,  65);
 $customer_address = $booking['customer_id']['partner_identity_id']['address_street'] .' '. $booking['customer_id']['partner_identity_id']['address_zip'].' '.$booking['customer_id']['partner_identity_id']['address_city'];
 
-// #memo - client has request no to show activites on booking/contract but always use disctint doc (print-booking-activity)
+// #memo - client has request no to show activities on booking/contract but always use distinct doc (print-booking-activity)
 // $has_activity = Setting::get_value('sale', 'features', 'booking.activity', true);
 $has_activity = false;
 
@@ -817,9 +817,7 @@ if($booking['center_id']['template_category_id']) {
             }
 
             if($is_lunch_picnic) {
-                if(strlen($date_from_text)) {
-                    $date_from_text .= ', ';
-                }
+                $date_from_text .= ', ';
                 if($has_lunch) {
                     if($has_snack) {
                         $date_from_text .= 'avec pique-nique et goûter fournis par le Relais Valrance';
@@ -838,9 +836,7 @@ if($booking['center_id']['template_category_id']) {
                 }
             }
 
-            if(strlen($date_from_text)) {
-                $date_from .= ' (' . $date_from_text . ')';
-            }
+            $date_from .= ' (' . $date_from_text . ')';
 
 
             // 2) convert config to textual info for departure day
@@ -1495,7 +1491,9 @@ foreach($consumptions_detailed as $cid => $consumption) {
 }
 
 $values['consumptions_map_detailed'] = $consumptions_map_detailed;
-if($has_activity){
+/*
+// #memo - client has request no to show activities on booking/contract but always use distinct doc (print-booking-activity)
+if($has_activity) {
     $activities_map = [];
 
     $booking_activities = BookingActivity::search(['booking_id', '=', $booking['id'] ])
@@ -1555,6 +1553,7 @@ if($has_activity){
 
     $values['activities_map'] = $activities_map;
 }
+*/
 
 
 /*

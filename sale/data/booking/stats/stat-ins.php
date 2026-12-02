@@ -128,18 +128,14 @@ if(isset($params['center_id']) || $params['all_centers']) {
         $domain[] = [ 'center_id', '=', $params['center_id'] ];
     }
 
-    $bookings = [];
-
-    if($domain){
-        $bookings = Booking::search($domain, ['sort'  => ['date_to' => 'asc']])
+    $bookings = Booking::search($domain, ['sort'  => ['date_to' => 'asc']])
         ->read([
             'id',
             'name',
-            'center_id'                 => ['id', 'name'],
-            'customer_identity_id'      => ['id', 'name', 'address_zip', 'address_country', 'lang_id' => ['code'] ]
+            'center_id'             => ['id', 'name'],
+            'customer_identity_id'  => ['id', 'name', 'address_zip', 'address_country', 'lang_id' => ['code'] ]
         ])
         ->get(true);
-    }
 
     foreach($bookings as $booking) {
         // find all sojourns

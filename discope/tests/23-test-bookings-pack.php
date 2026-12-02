@@ -82,7 +82,7 @@ $tests = [
                         ['id' => $booking_line_group['id'],'nb_pers' => 2 ]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_update-sojourn-nbpers: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
@@ -90,7 +90,7 @@ $tests = [
                         ['id' => $booking_line_group['id'],'pack_id' => $pack['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_update-sojourn-pack-set: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $orm->enableEvents();
@@ -184,7 +184,7 @@ $tests = [
                                'date_to'      => $booking['date_to']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_update-sojourn-dates: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $pack = Product::search(['sku','=','GA-SejScoSec-A'])
@@ -196,7 +196,7 @@ $tests = [
                         ['id' => $booking_line_group['id'],'pack_id' => $pack['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_update-sojourn-pack-set: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
@@ -204,7 +204,7 @@ $tests = [
                         ['id' => $booking_line_group['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_update-sojourn-agerange-add: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $age_range_assignment = BookingLineGroupAgeRangeAssignment::search([
@@ -223,7 +223,7 @@ $tests = [
                                'qty'                      => 10 ]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_update-sojourn-agerange-set: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $orm->enableEvents();
@@ -321,7 +321,7 @@ $tests = [
                                 'date_to'      => $booking['date_to']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_update-sojourn-dates: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $pack = Product::search(['sku','=','AP-ArbPM-A'])
@@ -333,7 +333,7 @@ $tests = [
                         ['id' => $booking_line_group['id'],'pack_id' => $pack['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_update-sojourn-pack-set: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $orm->enableEvents();

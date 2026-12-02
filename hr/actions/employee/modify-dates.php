@@ -47,7 +47,7 @@ use hr\employee\Employee;
                     ->read(['date_end'])
                     ->first();
 
-                return (bool) $employee['date_end'] ?? null;
+                return (bool) ($employee['date_end'] ?? null);
             }
         ],
         'date_end' => [

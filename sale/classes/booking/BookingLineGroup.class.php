@@ -452,18 +452,16 @@ class BookingLineGroup extends Model {
                     // remove any previously set assignments
                     $om->delete(BookingLineGroupAgeRangeAssignment::getType(), $group['age_range_assignments_ids'], true);
 
-                    if($group['is_sojourn']) {
-                        $adults_age_range_id = Setting::get_value('sale', 'organization', 'age_range_default', 1);
+                    $adults_age_range_id = Setting::get_value('sale', 'organization', 'age_range_default', 1);
 
-                        // create default age_range assignment
-                        $assignment = [
-                            'age_range_id'          => $adults_age_range_id,
-                            'booking_line_group_id' => $gid,
-                            'booking_id'            => $group['booking_id'],
-                            'qty'                   => $group['nb_pers']
-                        ];
-                        $om->create(BookingLineGroupAgeRangeAssignment::getType(), $assignment, $lang);
-                    }
+                    // create default age_range assignment
+                    $assignment = [
+                        'age_range_id'          => $adults_age_range_id,
+                        'booking_line_group_id' => $gid,
+                        'booking_id'            => $group['booking_id'],
+                        'qty'                   => $group['nb_pers']
+                    ];
+                    $om->create(BookingLineGroupAgeRangeAssignment::getType(), $assignment, $lang);
                 }
                 $gr = BookingLineGroup::id($gid)->read(['booking_lines_ids'])->first(true);
                 // re-compute bookinglines quantities
@@ -1492,7 +1490,7 @@ class BookingLineGroup extends Model {
                             $value = "'$value'";
                         }
                         trigger_error(" testing {$operand} {$operator} {$value}", QN_REPORT_DEBUG);
-                        $valid = $valid && (bool) eval("return ( {$operand} {$operator} {$value});");
+                        $valid = (bool) eval("return ( {$operand} {$operator} {$value});");
                         if(!$valid) break;
                     }
                     if($valid) {
@@ -1802,7 +1800,7 @@ class BookingLineGroup extends Model {
                             $value = "'$value'";
                         }
                         trigger_error(" testing {$operand} {$operator} {$value}", QN_REPORT_DEBUG);
-                        $valid = $valid && (bool) eval("return ( {$operand} {$operator} {$value});");
+                        $valid = (bool) eval("return ( {$operand} {$operator} {$value});");
                         if(!$valid) break;
                     }
                     if($valid) {
@@ -3947,7 +3945,7 @@ class BookingLineGroup extends Model {
                         $value = "'$value'";
                     }
                     trigger_error(" testing {$operand} {$operator} {$value}", QN_REPORT_DEBUG);
-                    $valid = $valid && (bool) eval("return ( {$operand} {$operator} {$value});");
+                    $valid = (bool) eval("return ( {$operand} {$operator} {$value});");
                     if(!$valid) {
                         break;
                     }
@@ -3992,7 +3990,7 @@ class BookingLineGroup extends Model {
                     // prevent adding autosale products for which a price could not be retrieved (invoices with lines without accounting rule are invalid)
                     if($lines > 0 && count($lines)) {
                         $line = reset($lines);
-                        if(!isset($line['price_id']) || is_null($line['price_id']) || $line['price_id.price'] <= 0.01) {
+                        if(!isset($line['price_id']) || $line['price_id.price'] <= 0.01) {
                             $om->delete(BookingLine::getType(), $line_id, true);
                         }
                     }
@@ -4233,7 +4231,7 @@ class BookingLineGroup extends Model {
                         $value = "'$value'";
                     }
                     trigger_error(" testing {$operand} {$operator} {$value}", QN_REPORT_DEBUG);
-                    $valid = $valid && (bool) eval("return ( {$operand} {$operator} {$value});");
+                    $valid = (bool) eval("return ( {$operand} {$operator} {$value});");
                     if(!$valid) break;
                 }
                 if($valid) {

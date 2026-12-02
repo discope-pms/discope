@@ -323,6 +323,8 @@ foreach($rows as $row) {
                 $value = substr($value, 0, 10);
             }
         }
+        /*
+        #todo - fix because $target cannot be equal to 'relation_type'
         elseif($target === 'relation_type') {
             switch($field) {
                 case 'type_parent':
@@ -333,6 +335,7 @@ foreach($rows as $row) {
                     break;
             }
         }
+        */
 
         if(!isset($guardian[$target]) && !empty($value)) {
             $guardian[$target] = $value;

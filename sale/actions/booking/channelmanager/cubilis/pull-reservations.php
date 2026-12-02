@@ -376,7 +376,8 @@ try {
                                         'tour_operator_ref' => '(Cubilis)'
                                     ];
 
-                                if(!empty($reservation['partner_reservation_id']) && $reservation['partner_reservation_id'] !== '0' && $reservation['partner_reservation_id'] !== 0) {
+                                // #memo - empty handle 0|0.0|''|'0'|array{}|false|null
+                                if(!empty($reservation['partner_reservation_id'])) {
                                     $values['tour_operator_ref'] = (string) $reservation['partner_reservation_id'];
                                 }
 
@@ -957,9 +958,12 @@ try {
                             $map_identities[$reservation['customer']['firstname'].$reservation['customer']['lastname']] = true;
 
                             foreach($reservation['contacts'] as $contact) {
-                                if($map_identities[$contact['firstname'].$contact['lastname']]) {
+                                $key = $contact['firstname'].$contact['lastname'];
+                                if(isset($map_identities[$key])) {
                                     continue;
                                 }
+                                $map_identities[$key] = true;
+
                                 // create identity
                                 $identity = Identity::create([
                                         'firstname' => $contact['firstname'],

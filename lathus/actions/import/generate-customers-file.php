@@ -109,7 +109,7 @@ foreach($input_files as $input_file) {
             }
 
             $value = $row[$col];
-            $value = is_null($value) ? '' : trim((string) $value);
+            $value = trim((string) $value);
 
             if($value === '') {
                 continue;
@@ -131,11 +131,11 @@ foreach($input_files as $input_file) {
             elseif($target === 'customer.customer_nature_id') {
                 $customer['customer_nature_id'] = intval($value);
             }
-            elseif(is_string($target) && strpos($target, 'identity.') === 0) {
+            elseif(str_starts_with($target, 'identity.')) {
                 $identityField = substr($target, strlen('identity.'));
                 $identity[$identityField] = $value;
             }
-            elseif(is_string($target) && strpos($target, 'customer.') === 0) {
+            elseif(str_starts_with($target, 'customer.')) {
                 $customerField = substr($target, strlen('customer.'));
                 $customer[$customerField] = $value;
             }

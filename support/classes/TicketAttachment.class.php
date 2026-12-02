@@ -48,7 +48,7 @@ class TicketAttachment extends \documents\Document {
     protected static function calcName($self) {
         $result = [];
         $self->read(['ticket_id']);
-        foreach($result as $id => $ticketAttachment) {
+        foreach($self as $id => $ticketAttachment) {
             if(isset($ticketAttachment['ticket_id'])) {
                 $result[$id] = sprintf("attachment [ticket %05d]", $ticketAttachment['ticket_id']);
             }

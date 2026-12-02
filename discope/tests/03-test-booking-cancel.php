@@ -55,7 +55,7 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-cancel: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             return $booking['id'];
@@ -224,7 +224,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_do-cancel', ['id' => $booking['id'], 'reason' => 'other']);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-cancel: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             return $booking['id'];

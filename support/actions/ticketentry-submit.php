@@ -54,7 +54,7 @@ $ticket = Ticket::id($entry['ticket_id'])->read(['creator', 'assignee_id'])->fir
 if($ticket['creator'] == $user_id) {
     Ticket::id($entry['ticket_id'])->update(['status' => 'open']);
 }
-elseif(!isset($ticket['assignee_id']) || is_null($ticket['assignee_id'])) {
+elseif(!$ticket['assignee_id']) {
     Ticket::id($entry['ticket_id'])
         ->update(['assignee_id' => $user_id])
         ->update(['status' => 'pending']);

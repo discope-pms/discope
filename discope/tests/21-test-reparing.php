@@ -45,7 +45,7 @@ $tests = [
                 );
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_plan-repair: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $repairing = Repairing::search([
@@ -127,7 +127,7 @@ $tests = [
                 );
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_plan-repair: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $repairing = Repairing::search([
@@ -145,7 +145,7 @@ $tests = [
                 );
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_repairing_do-remove: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $repairing = Repairing::id($repairing['id'])

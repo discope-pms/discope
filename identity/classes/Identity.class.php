@@ -988,22 +988,21 @@ class Identity extends Model {
                 || (isset($event['has_duplicate_clue']) && $event['has_duplicate_clue'])
             ) {
                 $domain = [];
+                if(!empty($values['id'])) {
+                    $domain[] = ['id', '<>', $values['id']];
+                }
+
                 foreach($duplicate_identity_fields as $field) {
-                    $value = $event[$field] ?? $values[$field];
+                    $value = array_key_exists($field, $event) ? $event[$field] : ($values[$field] ?? null);
                     if(empty($value)) {
                         continue 2;
                     }
                     $domain[] = [$field, 'ilike', "%{$value}%"];
                 }
 
-                $duplicate_identity = null;
-                if(count($domain) > 0) {
-                    $domain[] = ['id', '<>', $values['id']];
-
-                    $duplicate_identity = Identity::search($domain)
-                        ->read(['name'])
-                        ->first();
-                }
+                $duplicate_identity = Identity::search($domain)
+                    ->read(['name'])
+                    ->first();
 
                 $result['has_duplicate_clue'] = !is_null($duplicate_identity);
                 $result['duplicate_clue_identity_id'] = $duplicate_identity;
@@ -1052,13 +1051,13 @@ class Identity extends Model {
         if ($country == 'BE') {
             if ($zip < 1300) {
                 return "Région Bruxelles-Capitale";
-            } elseif ($zip >= 1300 && $zip < 1500) {
+            } elseif ($zip < 1500) {
                 return "Région wallonne";
-            } elseif ($zip >= 1500 && $zip < 4000) {
+            } elseif ($zip < 4000) {
                 return "Région flamande";
-            } elseif ($zip >= 4000 && $zip < 8000) {
+            } elseif ($zip < 8000) {
                 return "Région wallonne";
-            } elseif ($zip >= 8000 && $zip < 10000) {
+            } elseif ($zip < 10000) {
                 return "Région flamande";
             }
             return '';

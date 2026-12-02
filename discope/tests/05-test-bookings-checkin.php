@@ -104,7 +104,7 @@ $tests = [
                     eQual::run('do', 'realestate_do-cleaned', ['id' => $rental_unit['id']]);
                 }
                 catch(Exception $e) {
-                    $e->getMessage();
+                    trigger_error("APP::error while running realestate_do-cleaned: ".$e->getMessage(), EQ_REPORT_ERROR);
                 }
 
                 $spm_rental_unit_assignement = SojournProductModelRentalUnitAssignement::create([
@@ -127,7 +127,7 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
@@ -135,7 +135,7 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
@@ -150,14 +150,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_contract_signed: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-checkin', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-checkin: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $new_product = Product::search(['sku','=', 'GA-Boisson-A' ])->read(['id'])->first(true);
@@ -304,7 +304,7 @@ $tests = [
                     eQual::run('do', 'realestate_do-cleaned', ['id' => $rental_unit['id']]);
                 }
                 catch(Exception $e) {
-                    $e->getMessage();
+                    trigger_error("APP::error while running realestate_do-cleaned: ".$e->getMessage(), EQ_REPORT_ERROR);
                 }
 
                 $spm_rental_unit_assignement = SojournProductModelRentalUnitAssignement::create([
@@ -327,14 +327,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $message = '';

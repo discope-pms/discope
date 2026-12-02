@@ -1536,9 +1536,12 @@ class BookingLine extends Model {
                     if($line['booking_id.status'] && $line['booking_id.status'] != 'quote') {
                         return ['booking_id' => ['non_deletable' => 'Services cannot be updated for non-quote bookings.']];
                     }
+                    /*
+                    #todo - fix because here `$line['booking_line_group_id.is_extra']` is always false
                     if($line['booking_line_group_id.is_extra'] && $line['booking_line_group_id.has_schedulable_services'] && $line['booking_line_group_id.has_consumptions']) {
                         return ['booking_id' => ['non_editable' => 'Lines from extra services cannot be removed once consumptions have been created.']];
                     }
+                    */
                 }
             }
         }

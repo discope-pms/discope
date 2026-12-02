@@ -124,6 +124,8 @@ if($cash_in > 0.0) {
     ]);
 }
 // create cash-in / cash-out operations, if any
+/*
+#todo - fix because $cash_out cannot be less the 0
 if($cash_out < 0.0) {
     Operation::create([
         'amount'        => $cash_out,
@@ -132,6 +134,7 @@ if($cash_out < 0.0) {
         'user_id'       => $order['creator']
     ]);
 }
+*/
 // create sale cash-out operation (returned change), if any
 if($total_cash_received > $order['price']) {
     Operation::create([
@@ -222,6 +225,8 @@ Order::id($params['id'])->update(['status' => 'paid']);
 // customer requested an invoice: generate an invoice for the order (only if payment do not relate to a funding)
 if(!$order['has_funding']) {
     if($order['has_invoice']) {
+        /*
+        #todo - fix because it does not seem to be needed anymore
         try {
             // #memo - invoices must relate to a booking (and not to an order)
             // eQual::run('do', 'sale_pos_order_do-invoice', ['id' => $params['id']]);
@@ -230,6 +235,7 @@ if(!$order['has_funding']) {
             // ignore errors when trying to issue an invoice (some restrictions apply)
             trigger_error("ORM::".$e->getMessage(), EQ_REPORT_WARNING);
         }
+        */
     }
 }
 

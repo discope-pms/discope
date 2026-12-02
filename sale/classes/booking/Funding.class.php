@@ -400,7 +400,7 @@ class Funding extends \sale\pay\Funding {
         }
         return [];
         // ignore parent method
-        return parent::canupdate($om, $oids, $values, $lang);
+        // return parent::canupdate($om, $oids, $values, $lang);
     }
 
     /**

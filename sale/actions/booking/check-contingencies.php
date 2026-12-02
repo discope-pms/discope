@@ -161,9 +161,12 @@ if($params['date_from'] <= $last_updatable_day) {
                     continue;
                 }
                 // make sure available count is positive or null
+                /*
+                #todo - fix because $count_available is always >= 0, see safeguard `$map_count_available[$prev_date_index] > 0`
                 if($count_available < 0) {
                     $count_available = 0;
                 }
+                */
                 // send an update to Cubilis (set_availability) with the new value of availability for these dates (Cubilis crawls the date span based on nights / last date is discarded)
                 try {
                     // echo "$date_index : updating room type {$room_type['extref_roomtype_id']}, setting availability to {$count_available}".PHP_EOL;
@@ -205,7 +208,8 @@ if($params['date_from'] <= $last_updatable_day) {
     }
 
     // some errors or warnings might still have occurred : send an error alert email to YB and Kaleo Manager
-    if($result['warnings'] || $result['errors']) {
+    // #todo - fix because no warnings
+    if(/* $result['warnings'] || */ $result['errors']) {
         ob_start();
         print_r($result);
         $report = ob_get_clean();

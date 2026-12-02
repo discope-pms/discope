@@ -1895,7 +1895,7 @@ class Booking extends Model {
 
         return [];
         // ignore parent method
-        return parent::canupdate($om, $oids, $values, $lang);
+        // return parent::canupdate($om, $oids, $values, $lang);
     }
 
     public static function candelete($om, $oids, $lang='en') {
@@ -2547,7 +2547,7 @@ class Booking extends Model {
                         $value = "'$value'";
                     }
                     trigger_error("Booking - testing {$autosale['name']} : {$operand} {$operator} {$value}", QN_REPORT_DEBUG);
-                    $valid = $valid && (bool) eval("return ( {$operand} {$operator} {$value});");
+                    $valid = (bool) eval("return ( {$operand} {$operator} {$value});");
                     if(!$valid) {
                         break;
                     }
