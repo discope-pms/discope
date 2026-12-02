@@ -59,15 +59,7 @@ class BookingLineGroupAgeRangeAssignment extends \sale\booking\BookingLineGroupA
     public static function ondelete($om, $ids) {
     }
 
-    /**
-     * Check whether an object can be deleted, and perform some additional operations if necessary.
-     * This method can be overridden to define a more precise set of tests.
-     *
-     * @param  object   $om         ObjectManager instance.
-     * @param  array    $ids       List of objects identifiers.
-     * @return boolean  Returns an associative array mapping fields with their error messages. An empty array means that object has been successfully processed and can be deleted.
-     */
-    public static function candelete($om, $ids) {
+    public static function candelete($om, $oids) {
         // override parent
         return [];
     }

@@ -246,15 +246,7 @@ class SojournProductModelRentalUnitAssignement extends Model {
         return parent::canupdate($om, $oids, $values, $lang);
     }
 
-    /**
-     * Check whether an object can be deleted, and perform some additional operations if necessary.
-     * This method can be overridden to define a more precise set of tests.
-     *
-     * @param  object   $om         ObjectManager instance.
-     * @param  array    $oids       List of objects identifiers.
-     * @return boolean  Returns an associative array mapping fields with their error messages. An empty array means that object has been successfully processed and can be deleted.
-     */
-    public static function candelete($om, $oids) {
+    public static function candelete($om, $oids): array {
         $assignments = $om->read(self::getType(), $oids, ['booking_id.status', 'booking_line_group_id.is_extra']);
         if($assignments > 0) {
             foreach($assignments as $assignment) {

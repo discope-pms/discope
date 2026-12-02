@@ -126,15 +126,7 @@ class BookingLine extends \sale\booking\BookingLine {
         return [];
     }
 
-    /**
-     * Check whether an object can be deleted, and perform some additional operations if necessary.
-     * This method can be overridden to define a more precise set of tests.
-     *
-     * @param  object   $om         ObjectManager instance.
-     * @param  array    $oids       List of objects identifiers.
-     * @return boolean  Returns an associative array mapping fields with their error messages. An empty array means that object has been successfully processed and can be deleted.
-     */
-    public static function candelete($om, $oids) {
+    public static function candelete($om, $oids): array {
         $lines = $om->read(self::getType(), $oids, ['booking_id.status']);
 
         if($lines > 0) {
