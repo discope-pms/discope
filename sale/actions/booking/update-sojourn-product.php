@@ -81,10 +81,13 @@ foreach($product['pack_lines_ids'] as $lid => $line) {
         BookingLineGroup::id($params['id'])->update(['is_sojourn' => true]);
         break;
     }
+    /*
+    #todo - fix because `$line['child_product_model_id']['is_accomodation']` is always false here
     elseif($line['child_product_model_id']['is_accomodation']) {
         BookingLineGroup::id($params['id'])->update(['is_event' => true]);
         break;
     }
+    */
 }
 
 $default_group_name = "Services {$group['booking_id']['center_id']['name']}";

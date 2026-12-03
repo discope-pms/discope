@@ -130,17 +130,16 @@ $tests = [
 
             try {
                 eQual::run('do', 'sale_booking_do-option', ['id' => $booking['id']]);
-
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -238,7 +237,7 @@ $tests = [
                 );
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_pos_payment_validate: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
@@ -248,7 +247,7 @@ $tests = [
                 );
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_pos_order_do-pay: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $order = Order::id($order['id'])
@@ -313,7 +312,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_funding_do-pay-remove', ['id' => $funding['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-pay-remove: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             Booking::id($booking['id'])->update(['status' => 'quote'])->delete(true);
@@ -407,7 +406,7 @@ $tests = [
                     eQual::run('do', 'realestate_do-cleaned', ['id' => $rental_unit['id']]);
                 }
                 catch(Exception $e) {
-                    $e->getMessage();
+                    trigger_error("APP::error while running realestate_do-cleaned: ".$e->getMessage(), EQ_REPORT_ERROR);
                 }
 
                 $spm_rental_unit_assignement = SojournProductModelRentalUnitAssignement::create([
@@ -431,14 +430,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -466,14 +465,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_contract_signed: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-checkin', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-checkin: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $session = CashdeskSession::search(['name' ,'like', '%'. 'Test - Caisse Organisation' . '%'])
@@ -550,7 +549,7 @@ $tests = [
                 );
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_pos_payment_validate: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
@@ -560,7 +559,7 @@ $tests = [
                 );
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_pos_order_do-pay: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             OrderLine::id($order_line['id'])->update(['order_payment_id' =>  $order_payment['id']]);
@@ -721,7 +720,7 @@ $tests = [
                 );
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_pos_payment_validate: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
@@ -731,7 +730,7 @@ $tests = [
                 );
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_pos_order_do-pay: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             OrderLine::id($order_line['id'])

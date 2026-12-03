@@ -135,23 +135,23 @@ $fields = [
             'unit_price',
             'has_manual_vat_rate',
             'vat_rate'
-        ],
-        'booking_activities_ids' => [
-            'description',
-            'activity_booking_line_id',
-            'is_virtual',
-            'supplies_booking_lines_ids',
-            'transports_booking_lines_ids',
-            'product_id',
-            'product_model_id',
-            'qty',
-            'counter',
-            'counter_total',
-            'activity_date',
-            'time_slot_id',
-            'schedule_from',
-            'schedule_to'
         ]
+    ],
+    'booking_activities_ids' => [
+        'description',
+        'activity_booking_line_id',
+        'is_virtual',
+        'supplies_booking_lines_ids',
+        'transports_booking_lines_ids',
+        'product_id',
+        'product_model_id',
+        'qty',
+        'counter',
+        'counter_total',
+        'activity_date',
+        'time_slot_id',
+        'schedule_from',
+        'schedule_to'
     ]
 ];
 

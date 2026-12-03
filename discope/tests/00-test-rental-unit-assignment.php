@@ -115,7 +115,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_do-option', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             return $spm_rental_unit_assignement;

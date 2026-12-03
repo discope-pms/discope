@@ -65,7 +65,6 @@ use sale\booking\channelmanager\RoomType;
 */
 
 // read booking object
-/** @var Booking */
 $booking = Booking::id($params['id'])
     ->read([
         'status',

@@ -74,7 +74,7 @@ $tests = [
                         ['id' => $booking_line_group['id'],'product_id' => $product['id'] ]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_update-sojourn-product: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -169,7 +169,7 @@ $tests = [
                         ['id' => $booking_line_group['id'],'product_id' => $product['id'] ]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_update-sojourn-product: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])

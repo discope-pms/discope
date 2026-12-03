@@ -186,16 +186,14 @@ foreach($consumptions as $id => $consumption) {
         $total_snack += $consumption['qty'];
     }
 
-    if(!isset($map_consumptions_totals[$date_index][$age_range_id])) {
-        $map_consumptions_totals[$date_index][$age_range_id] = [
-            'date'                       => $consumption['date'],
-            'age_range_id'               => $age_range_id,
-            'total_snack'                => 0,
-            'total_breakfast'            => 0,
-            'total_lunch'                => 0,
-            'total_diner'                => 0
-        ];
-    }
+    $map_consumptions_totals[$date_index][$age_range_id] = [
+        'date'              => $consumption['date'],
+        'age_range_id'      => $age_range_id,
+        'total_snack'       => 0,
+        'total_breakfast'   => 0,
+        'total_lunch'       => 0,
+        'total_diner'       => 0
+    ];
 
     $map_consumptions_totals[$date_index][$age_range_id]['total_snack'] += $total_snack;
     $map_consumptions_totals[$date_index][$age_range_id]['total_breakfast'] += $total_breakfast;

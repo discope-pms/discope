@@ -41,7 +41,6 @@ use sale\booking\Booking;
 */
 
 // read booking object
-/** @var Booking */
 $booking = Booking::id($params['id'])
     ->read(['date_from', 'date_to', 'consumptions_ids' => ['is_accomodation', 'rental_unit_id']])
     ->first(true);

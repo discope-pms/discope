@@ -66,9 +66,8 @@ if (file_put_contents($filename, $content) === false) {
     throw new Exception('file_write_error', EQ_ERROR_INVALID_PARAM);
 }
 
-/** @var string */
 $filetype = IOFactory::identify($filename);
-/** @var Reader */
+/** @var PhpOffice\PhpSpreadsheet\Reader\Xls $reader */
 $reader = IOFactory::createReader($filetype);
 $spreadsheet = $reader->load($filename);
 $worksheetData = $reader->listWorksheetInfo($filename);

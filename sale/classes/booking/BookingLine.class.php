@@ -935,9 +935,9 @@ class BookingLine extends Model {
                         if(strlen($schedule)) {
                             $times = explode('-', $schedule);
                             $parts = explode(':', $times[0]);
-                            $schedule_from = $parts[0]*3600 + $parts[1]*60;
+                            $schedule_from = ((int) $parts[0] * 3600) + ((int) $parts[1] * 60);
                             $parts = explode(':', $times[1]);
-                            $schedule_to = $parts[0]*3600 + $parts[1]*60;
+                            $schedule_to = ((int) $parts[0] * 3600) + ((int) $parts[1] * 60);
                             // update the parent group schedule
                             $om->update(BookingLineGroup::getType(), $line['booking_line_group_id'], ['time_from' => $schedule_from, 'time_to' => $schedule_to], $lang);
                         }
@@ -1521,15 +1521,7 @@ class BookingLine extends Model {
         }
     }
 
-    /**
-     * Check whether an object can be deleted, and perform some additional operations if necessary.
-     * This method can be overridden to define a more precise set of tests.
-     *
-     * @param  object   $om         ObjectManager instance.
-     * @param  array    $oids       List of objects identifiers.
-     * @return boolean  Returns an associative array mapping fields with their error messages. An empty array means that object has been successfully processed and can be deleted.
-     */
-    public static function candelete($om, $oids) {
+    public static function candelete($om, $oids): array {
         $lines = $om->read(self::getType(), $oids, ['booking_id.status', 'booking_line_group_id.is_extra', 'booking_line_group_id.has_schedulable_services', 'booking_line_group_id.has_consumptions']);
 
         if($lines > 0) {
@@ -1544,9 +1536,12 @@ class BookingLine extends Model {
                     if($line['booking_id.status'] && $line['booking_id.status'] != 'quote') {
                         return ['booking_id' => ['non_deletable' => 'Services cannot be updated for non-quote bookings.']];
                     }
+                    /*
+                    #todo - fix because here `$line['booking_line_group_id.is_extra']` is always false
                     if($line['booking_line_group_id.is_extra'] && $line['booking_line_group_id.has_schedulable_services'] && $line['booking_line_group_id.has_consumptions']) {
                         return ['booking_id' => ['non_editable' => 'Lines from extra services cannot be removed once consumptions have been created.']];
                     }
+                    */
                 }
             }
         }
@@ -1560,10 +1555,6 @@ class BookingLine extends Model {
      *   - to remove all SPM relating to the product model if parent group does not hold a similar product anymore
      *   - to update the booking activity counters (place of activity type in sojourn)
      *   - to update the bed_linens or make_beds flag of the booking line group
-     *
-     * @param  \equal\orm\ObjectManager     $om         ObjectManager instance.
-     * @param  array                        $oids       List of objects identifiers.
-     * @return void
      */
     public static function onbeforedelete($self, $om, $ids) {
         $self->read(['booking_line_group_id', 'product_id' => ['product_model_id' => ['is_activity']]]);

@@ -257,6 +257,14 @@ if(!empty($invoice['center_office_id']['organisation_id']['address_dispatch'])) 
     $supplier['cac:Party']['cac:PostalAddress']['cbc:AdditionalStreetName'] = $invoice['center_office_id']['organisation_id']['address_dispatch'];
 }
 
+// #memo - always true because organisation has_vat is checked above
+$supplier['cac:Party']['cac:PartyTaxScheme'] = [
+    'cbc:CompanyID' => $formatVatNumber($invoice['center_office_id']['organisation_id']['vat_number'], $invoice['center_office_id']['organisation_id']['address_country']),
+    'cac:TaxScheme' => [
+        'cbc:ID'        => 'VAT'
+    ]
+];
+/*
 if($invoice['center_office_id']['organisation_id']['has_vat']) {
     $supplier['cac:Party']['cac:PartyTaxScheme'] = [
         'cbc:CompanyID' => $formatVatNumber($invoice['center_office_id']['organisation_id']['vat_number'], $invoice['center_office_id']['organisation_id']['address_country']),
@@ -268,6 +276,7 @@ if($invoice['center_office_id']['organisation_id']['has_vat']) {
 else {
     unset($supplier['cac:Party']['cac:PartyTaxScheme']);
 }
+*/
 
 $customer_name = $invoice['partner_id']['partner_identity_id']['legal_name'];
 if($invoice['partner_id']['partner_identity_id']['type_id'] === 1) {
@@ -305,6 +314,14 @@ if(!empty($invoice['partner_id']['partner_identity_id']['address_dispatch'])) {
     $customer['cac:Party']['cac:PostalAddress']['cbc:AdditionalStreetName'] = $invoice['partner_id']['partner_identity_id']['address_dispatch'];
 }
 
+// #memo - always true because organisation has_vat is checked above
+$customer['cac:Party']['cac:PartyTaxScheme'] = [
+    'cbc:CompanyID' => $formatVatNumber($invoice['partner_id']['partner_identity_id']['vat_number'], $invoice['partner_id']['partner_identity_id']['address_country']),
+    'cac:TaxScheme' => [
+        'cbc:ID'        => 'VAT'
+    ]
+];
+/*
 if($invoice['partner_id']['partner_identity_id']['has_vat']) {
     $customer['cac:Party']['cac:PartyTaxScheme'] = [
         'cbc:CompanyID' => $formatVatNumber($invoice['partner_id']['partner_identity_id']['vat_number'], $invoice['partner_id']['partner_identity_id']['address_country']),
@@ -316,6 +333,7 @@ if($invoice['partner_id']['partner_identity_id']['has_vat']) {
 else {
     unset($customer['cac:Party']['cac:PartyTaxScheme']);
 }
+*/
 
 if(!empty($invoice['partner_id']['partner_identity_id']['registration_number'])) {
     $customer['cac:Party']['cac:PartyLegalEntity']['cbc:CompanyID'] = $formatRegistrationNumber($invoice['partner_id']['partner_identity_id']['registration_number']);

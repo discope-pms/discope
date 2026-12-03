@@ -307,7 +307,7 @@ $tests = [
                     eQual::run('do', 'realestate_do-cleaned', ['id' => $rental_unit['id']]);
                 }
                 catch(Exception $e) {
-                    $e->getMessage();
+                    trigger_error("APP::error while running realestate_do-cleaned: ".$e->getMessage(), EQ_REPORT_ERROR);
                 }
 
                 $spm_rental_unit_assignement = SojournProductModelRentalUnitAssignement::create([
@@ -327,19 +327,17 @@ $tests = [
 
             try {
                 eQual::run('do', 'sale_booking_do-option', ['id' => $booking['id']]);
-
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
-
 
             try {
                 eQual::run('do', 'sale_booking_composition_import',
@@ -348,7 +346,7 @@ $tests = [
                 ]);
             }
             catch(Exception $e) {
-                $message = $e->getMessage();
+                trigger_error("APP::error while running sale_booking_composition_import: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])

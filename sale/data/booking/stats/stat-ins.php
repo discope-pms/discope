@@ -102,18 +102,10 @@ use sale\catalog\Product;
  */
 ['context' => $context, 'adapt' => $dap] = $providers;
 
-// #memo - this is a workaround to handle the change of logic between 'adapt' as DataAdapter (equal1.0) or DataAdapterProvider (equal2.0)
-if(is_a($dap, 'equal\data\DataAdapter')) {
-    $adapter = $dap;
-}
-else {
-    /** @var \equal\data\adapt\DataAdapter */
-    $adapter = $dap->get('json');
-}
+/** @var \equal\data\adapt\DataAdapterJson $adapter */
+$adapter = $dap->get('json');
+
 $adaptOut = function($value, $type) use (&$adapter) {
-    if(is_a($adapter, 'equal\data\DataAdapter')) {
-        return $adapter->adapt($value, $type, 'txt', 'php');
-    }
     return $adapter->adaptOut($value, $type);
 };
 
@@ -136,18 +128,14 @@ if(isset($params['center_id']) || $params['all_centers']) {
         $domain[] = [ 'center_id', '=', $params['center_id'] ];
     }
 
-    $bookings = [];
-
-    if($domain){
-        $bookings = Booking::search($domain, ['sort'  => ['date_to' => 'asc']])
+    $bookings = Booking::search($domain, ['sort'  => ['date_to' => 'asc']])
         ->read([
             'id',
             'name',
-            'center_id'                 => ['id', 'name'],
-            'customer_identity_id'      => ['id', 'name', 'address_zip', 'address_country', 'lang_id' => ['code'] ]
+            'center_id'             => ['id', 'name'],
+            'customer_identity_id'  => ['id', 'name', 'address_zip', 'address_country', 'lang_id' => ['code'] ]
         ])
         ->get(true);
-    }
 
     foreach($bookings as $booking) {
         // find all sojourns

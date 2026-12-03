@@ -292,7 +292,7 @@ foreach($booking['booking_lines_groups_ids'] as $group_index => $group) {
                 $rental_unit_id = $assignment['rental_unit_id']['id'];
                 // retrieve assignments from other groups
                 $assignments = SojournProductModelRentalUnitAssignement::search([['rental_unit_id', '=', $rental_unit_id], ['booking_line_group_id', 'in', $overlapping_groups_ids]])->read(['qty'])->get(true);
-                if($assignments && count($assignments)) {
+                if(count($assignments) > 0) {
                     $sum = array_reduce($assignments, function ($c, $a) {return $c + $a['qty'];}, 0);
                     $booking['booking_lines_groups_ids'][$group_index]['sojourn_product_models_ids'][$spm_index]['rental_unit_assignments_ids'][$assignment_index]['rental_unit_id']['capacity'] -= $sum;
                 }

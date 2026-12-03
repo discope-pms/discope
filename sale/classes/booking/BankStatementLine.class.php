@@ -88,7 +88,7 @@ class BankStatementLine extends \sale\pay\BankStatementLine {
                     $bookings_ids = [];
                     $enrollments_ids = [];
                     $invoices_ids = [];
-                    foreach((array) $line['payments_ids.funding_id'] ?? [] as $pid => $payment) {
+                    foreach($line['payments_ids.funding_id'] ?? [] as $pid => $payment) {
                         $fundings_ids[] = $payment['funding_id'];
                     }
                     $fundings = $om->read(Funding::getType(), $fundings_ids, ['booking_id', 'enrollment_id', 'invoice_id']);

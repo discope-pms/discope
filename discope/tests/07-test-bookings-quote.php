@@ -113,14 +113,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-quote', ['id' => $booking['id'], 'free_rental_units' => false]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-quote: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             return $spm_rental_unit_assignement;
@@ -252,14 +252,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-quote', ['id' => $booking['id'], 'free_rental_units' => true]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-quote: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             return $booking['id'];
@@ -381,7 +381,7 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
@@ -389,7 +389,7 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             Booking::id($booking['id'])->update(['status' => 'confirmed']);
@@ -398,7 +398,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_do-quote', ['id' => $booking['id'], 'free_rental_units' => true]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-quote: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             return Booking::id($booking['id'])

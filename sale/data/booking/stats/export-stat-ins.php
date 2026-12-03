@@ -84,27 +84,27 @@ foreach($values as $index => $line) {
 
     $value = $line['customer_country'];
     $sheet->setCellValue($column.$row, $value);
-    ++$column;
+    $column = str_increment($column);
 
     $value = $line['purpose_of_stay'];
     $sheet->setCellValue($column.$row, $value);
-    ++$column;
+    $column = str_increment($column);
 
     $value = date('Y-m-d', strtotime($line['date_to']));
     $sheet->setCellValue($column.$row, $value);
-    ++$column;
+    $column = str_increment($column);
 
     $value = $line['nb_nights'];
     $sheet->setCellValue($column.$row, $value);
-    ++$column;
+    $column = str_increment($column);
 
     $value = $line['nb_pers'];
     $sheet->setCellValue($column.$row, $value);
-    ++$column;
+    $column = str_increment($column);
 
     $value = $line['nb_rental_units'];
     $sheet->setCellValue($column.$row, $value);
-    ++$column;
+    $column = str_increment($column);
 
     ++$row;
 }
