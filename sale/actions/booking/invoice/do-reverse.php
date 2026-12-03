@@ -63,6 +63,8 @@ $invoice = Invoice::id($params['id'])
                 'discount',
                 'total',
                 'price',
+                'is_supply',
+                'booking_activity_id',
                 'downpayment_invoice_id'
             ]
         ]
@@ -120,6 +122,8 @@ foreach($invoice['invoice_line_groups_ids'] as $gid => $group) {
                 'qty'                       => $line['qty'],
                 'free_qty'                  => $line['free_qty'],
                 'discount'                  => $line['discount'],
+                'is_supply'                 => $line['is_supply'],
+                'booking_activity_id'       => $line['booking_activity_id'],
                 'downpayment_invoice_id'    => $line['downpayment_invoice_id']
             ])
             // #memo - computed fields might be arbitrary (can be manually assigned, e.g. downpayment)
