@@ -135,23 +135,23 @@ $fields = [
             'unit_price',
             'has_manual_vat_rate',
             'vat_rate'
+        ],
+        'booking_activities_ids' => [
+            'description',
+            'activity_booking_line_id',
+            'is_virtual',
+            'supplies_booking_lines_ids',
+            'transports_booking_lines_ids',
+            'product_id',
+            'product_model_id',
+            'qty',
+            'counter',
+            'counter_total',
+            'activity_date',
+            'time_slot_id',
+            'schedule_from',
+            'schedule_to'
         ]
-    ],
-    'booking_activities_ids' => [
-        'description',
-        'activity_booking_line_id',
-        'is_virtual',
-        'supplies_booking_lines_ids',
-        'transports_booking_lines_ids',
-        'product_id',
-        'product_model_id',
-        'qty',
-        'counter',
-        'counter_total',
-        'activity_date',
-        'time_slot_id',
-        'schedule_from',
-        'schedule_to'
     ]
 ];
 
@@ -388,7 +388,7 @@ foreach($booking['booking_lines_groups_ids'] as $group) {
             'providers_ids'                 => $providers_ids
         ];
 
-        foreach($fields['booking_activities_ids'] as $activity_field) {
+        foreach($fields['booking_lines_groups_ids']['booking_activities_ids'] as $activity_field) {
             if(!in_array($activity_field, ['activity_booking_line_id', 'activity_date', 'supplies_booking_lines_ids', 'transports_booking_lines_ids', 'product_model_id'])) {
                 $activity_data[$activity_field] = $activity[$activity_field];
             }
