@@ -52,13 +52,13 @@ use sale\pay\Funding;
                 $seven_days_before = ((new \DateTime())->setTimestamp($date_from)->modify('-7 days'))->getTimestamp();
 
                 $default_fee = 0;
-                if($now > $seven_days_before) {
+                if($now >= $seven_days_before) {
                     $default_fee = $enrollment['price'] * 0.75;
                 }
-                elseif($now > $fifteen_days_before) {
+                elseif($now >= $fifteen_days_before) {
                     $default_fee = $enrollment['price'] * 0.50;
                 }
-                elseif($now > $thirty_days_before) {
+                elseif($now >= $thirty_days_before) {
                     $default_fee = $enrollment['price'] * 0.25;
                 }
 
