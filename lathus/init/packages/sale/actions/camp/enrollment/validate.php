@@ -31,14 +31,13 @@ use sale\camp\Enrollment;
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'dispatch']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var \equal\php\Context          $context
- * @var \equal\dispatch\Dispatcher  $dispatch
+ * @var \equal\php\Context $context
  */
-['context' => $context, 'dispatch' => $dispatch] = $providers;
+['context' => $context] = $providers;
 
 $enrollment = Enrollment::id($params['id'])
     ->read(['status', 'all_documents_received', 'payment_status', 'camp_id' => ['center_office_id']])
@@ -59,7 +58,7 @@ if(!$enrollment['all_documents_received']) {
 if(!$params['do_not_check_payment'] && $enrollment['payment_status'] !== 'paid') {
     throw new Exception("not_paid", EQ_ERROR_INVALID_PARAM);
 
-    $dispatch->dispatch('lodging.camp.enrollment.validate.not_paid', 'sale\camp\Enrollment', $enrollment['id'], 'warning', null, [], [], null, $enrollment['camp_id']['center_office_id']);
+    // $dispatch->dispatch('lodging.camp.enrollment.validate.not_paid', 'sale\camp\Enrollment', $enrollment['id'], 'warning', null, [], [], null, $enrollment['camp_id']['center_office_id']);
 }
 
 Enrollment::id($enrollment['id'])->transition('validate');

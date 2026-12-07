@@ -137,7 +137,7 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             Booking::id($booking['id'])->update(['payment_reference' => $PAYMENT_REFERENCE]);
@@ -146,7 +146,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -172,7 +172,7 @@ $tests = [
                 eQual::run('do', 'sale_pay_bankstatementline_do-reconcile', ['id' => $bank_statement_line['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_pay_bankstatementline_do-reconcile: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -320,14 +320,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $bank_statement_line = BankStatementLine::search(['message', '=', 'CONTRAT 411.118'])->read(['id', 'amount'])->first(true);
@@ -355,7 +355,7 @@ $tests = [
                     ]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])

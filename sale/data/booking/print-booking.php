@@ -598,20 +598,22 @@ if(is_null($output)) {
                 if(count(array_keys($group_tax_lines)) <= 1) {
                     $pos = count($lines)-1;
                     foreach($group_tax_lines as $vat_rate => $total) {
+                        $numeric_vat_rate = (float) $vat_rate;
                         $lines[$pos]['qty'] = 1;
                         $lines[$pos]['vat_rate'] = $vat_rate;
                         $lines[$pos]['total'] = $total;
-                        $lines[$pos]['price'] = $total * (1 + $vat_rate);
+                        $lines[$pos]['price'] = $total * (1 + $numeric_vat_rate);
                     }
                 }
                 else {
                     foreach($group_tax_lines as $vat_rate => $total) {
+                        $numeric_vat_rate = (float) $vat_rate;
                         $line = [
-                            'name'      => 'Services avec TVA '.($vat_rate*100).'%',
+                            'name'      => 'Services avec TVA '.($numeric_vat_rate * 100).'%',
                             'qty'       => 1,
                             'vat_rate'  => $vat_rate,
                             'total'     => $total,
-                            'price'     => $total * (1 + $vat_rate)
+                            'price'     => $total * (1 + $numeric_vat_rate)
                         ];
                         $lines[] = $line;
                     }

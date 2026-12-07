@@ -229,7 +229,7 @@ foreach($map_centers_years_weeks_guests as $center_id => $years) {
                 $sheet->getColumnDimension($column)->setAutoSize(true);
                 $sheet->getStyle($column.$row)->getFont()->setBold(true);
 
-                $column++;
+                $column = str_increment($column);
             }
 
             foreach($guests as $guest) {
@@ -256,7 +256,7 @@ foreach($map_centers_years_weeks_guests as $center_id => $years) {
 
                     $sheet->setCellValue($column.$row, $value);
 
-                    $column++;
+                    $column = str_increment($column);
                 }
             }
 

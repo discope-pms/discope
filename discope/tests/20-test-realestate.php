@@ -51,7 +51,7 @@ $tests = [
                 eQual::run('do', 'realestate_do-cleaned', ['id' => $rental_unit['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running realestate_do-cleaned: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $rental_unit = RentalUnit::id($rental_unit['id'])
@@ -163,14 +163,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -189,7 +189,7 @@ $tests = [
                 $data = eQual::run('do', 'realestate_check-unit-available', ['id' => $rental_unit['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running realestate_check-unit-available: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             return $data;

@@ -47,18 +47,18 @@ use sale\pay\Funding;
                 $date_from = $enrollment['camp_id']['date_from'];
 
                 $now = time();
-                $thirty_days_before = (new \DateTime())->setTimestamp($date_from)->modify('-30 days');
-                $fifteen_days_before = (new \DateTime())->setTimestamp($date_from)->modify('-15 days');
-                $seven_days_before = (new \DateTime())->setTimestamp($date_from)->modify('-7 days');
+                $thirty_days_before = ((new \DateTime())->setTimestamp($date_from)->modify('-30 days'))->getTimestamp();
+                $fifteen_days_before = ((new \DateTime())->setTimestamp($date_from)->modify('-15 days'))->getTimestamp();
+                $seven_days_before = ((new \DateTime())->setTimestamp($date_from)->modify('-7 days'))->getTimestamp();
 
                 $default_fee = 0;
-                if($now < $thirty_days_before) {
+                if($now >= $seven_days_before) {
                     $default_fee = $enrollment['price'] * 0.75;
                 }
-                elseif($now < $fifteen_days_before) {
+                elseif($now >= $fifteen_days_before) {
                     $default_fee = $enrollment['price'] * 0.50;
                 }
-                elseif($now < $seven_days_before) {
+                elseif($now >= $thirty_days_before) {
                     $default_fee = $enrollment['price'] * 0.25;
                 }
 

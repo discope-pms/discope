@@ -102,6 +102,8 @@ foreach($order['order_payments_ids'] as $pid => $payment) {
         Operation::id($operation['id'])->delete(true);
     }
 
+    /*
+    #todo - fix because $cash_out cannot be less than 0
     if($cash_out < 0) {
         $operation = Operation::search([
                 ['amount', '=', $cash_out],
@@ -114,6 +116,7 @@ foreach($order['order_payments_ids'] as $pid => $payment) {
 
         Operation::id($operation['id'])->delete(true);
     }
+    */
 }
 
 Order::id($params['id'])->update(['status' => 'payment']);

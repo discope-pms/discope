@@ -5,6 +5,7 @@
     License: GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
+use equal\orm\Field;
 use sale\booking\Booking;
 use sale\booking\BookingLine;
 use sale\booking\BookingLineGroup;
@@ -132,19 +133,11 @@ use sale\catalog\Product;
  */
 ['context' => $context, 'adapt' => $dap] = $providers;
 
-// #memo - this is a workaround to handle the change of logic between 'adapt' as DataAdapter (equal1.0) or DataAdapterProvider (equal2.0)
-if(is_a($dap, 'equal\data\DataAdapter')) {
-    $adapter = $dap;
-}
-else {
-    /** @var \equal\data\adapt\DataAdapter */
-    $adapter = $dap->get('json');
-}
+/** @var \equal\data\adapt\DataAdapterJson */
+$adapter = $dap->get('json');
+
 $adaptOut = function($value, $type) use (&$adapter) {
-    if(is_a($adapter, 'equal\data\DataAdapter')) {
-        return $adapter->adapt($value, $type, 'txt', 'php');
-    }
-    return $adapter->adaptOut($value, \equal\orm\Field::MAP_TYPE_USAGE[$type] ?? $type);
+    return $adapter->adaptOut($value, Field::MAP_TYPE_USAGE[$type] ?? $type);
 };
 
 // #memo - we consider all bookings for which at least one sojourn finishes during the given period

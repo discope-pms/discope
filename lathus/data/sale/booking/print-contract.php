@@ -337,13 +337,6 @@ if(!empty($contract['booking_id']['rental_unit_assignments_ids'])) {
       3.8) handle meals
 */
 
-$meals = BookingMeal::search(
-    [['booking_id', '=', $contract['booking_id']['id']], ['is_self_provided', '=', false]],
-    ['sort' => ['date' => 'asc', 'time_slot_order' => 'asc']]
-)
-    ->read(['date', 'time_slot_id' => ['code']])
-    ->get(true);
-
 $map_meals_names = [
     'B'     => 'petit-déjeuner',
     'L'     => 'déjeuner',
@@ -351,28 +344,38 @@ $map_meals_names = [
     'D'     => 'diner'
 ];
 
-$first = null;
-if(!is_null($meals[0])) {
-    $first = [
-        'date'      => $formatDate($meals[0]['date']),
-        'moment'    => $map_meals_names[$meals[0]['time_slot_id']['code']],
-    ];
-}
+$meals = BookingMeal::search(
+    [['booking_id', '=', $contract['booking_id']['id']], ['is_self_provided', '=', false]],
+    ['sort' => ['date' => 'asc', 'time_slot_order' => 'asc']]
+)
+    ->read(['date', 'time_slot_id' => ['code']])
+    ->get(true);
 
+$has_meals = !empty($meals);
+$first = null;
 $last = null;
-if(!is_null($meals[count($meals) - 1])) {
+
+if($has_meals) {
+    $first_meal = $meals[0];
+    $last_meal = $meals[array_key_last($meals)];
+
+    $first = [
+        'date'   => $formatDate($first_meal['date']),
+        'moment' => $map_meals_names[$first_meal['time_slot_id']['code']]
+    ];
+
     $last = [
-        'date'      => $formatDate($meals[count($meals) - 1]['date']),
-        'moment'    => $map_meals_names[$meals[count($meals) - 1]['time_slot_id']['code']],
+        'date'   => $formatDate($last_meal['date']),
+        'moment' => $map_meals_names[$last_meal['time_slot_id']['code']]
     ];
 }
 
 $meals_conf = [
-    'has_meals'     => count($meals) > 0,
-    'first_date'    => $first['date'],
-    'first_moment'  => $first['moment'],
-    'last_date'     => $last['date'],
-    'last_moment'   => $last['moment'],
+    'has_meals'     => $has_meals,
+    'first_date'    => $first['date'] ?? null,
+    'first_moment'  => $first['moment'] ?? null,
+    'last_date'     => $last['date'] ?? null,
+    'last_moment'   => $last['moment'] ?? null,
     'has_breakfast' => false,
     'has_lunch'     => false,
     'has_dinner'    => false,

@@ -7,8 +7,8 @@
 
 [$params, $providers] = eQual::announce([
     'description'   => "Deprecated quote reminder controller kept to neutralize legacy scheduled tasks.",
-    'help'          => "No followup notification is planned for quotes (customer details might still be incomplete).",
     'deprecated'    => true,
+    'help'          => "No followup notification is planned for quotes (customer details might still be incomplete).",
     'params'        => [
         'id' => [
             'type'          => 'integer',

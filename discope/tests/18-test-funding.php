@@ -127,14 +127,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -155,7 +155,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_funding_do-paid', ['id' => $funding['id'] , 'confirm'  => true]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-paid: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -302,14 +302,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -330,7 +330,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_funding_do-pay-append', ['id' => $funding['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-pay-append: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -475,14 +475,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -504,14 +504,14 @@ $tests = [
                 eQual::run('do', 'sale_booking_funding_do-pay-append', ['id' => $funding['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-pay-append: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_funding_do-pay-remove', ['id' => $funding['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-pay-remove: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
 
@@ -650,14 +650,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -679,14 +679,14 @@ $tests = [
                 eQual::run('do', 'sale_booking_funding_do-paid', ['id' => $funding['id'] , 'confirm'  => true]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-paid: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_funding_do-unpaid', ['id' => $funding['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-unpaid: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -819,14 +819,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking = Booking::id($booking['id'])
@@ -848,7 +848,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_funding_do-paid', ['id' => $funding['id'] , 'confirm'  => true]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-paid: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $message = '';
@@ -886,7 +886,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_funding_do-pay-remove', ['id' => $funding['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-pay-remove: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             Booking::id($booking['id'])->update(['status' => 'quote'])->delete(true);
@@ -997,14 +997,14 @@ $tests = [
                 eQual::run('do', 'sale_booking_do-option', ['id' => $booking_original['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking_original['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking_original = Booking::id($booking_original['id'])
@@ -1026,7 +1026,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_funding_do-pay-append', ['id' => $funding_original['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-pay-append: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking_target = Booking::create([
@@ -1108,14 +1108,14 @@ $tests = [
 
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-option: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             try {
                 eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking_target['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-confirm: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking_target = Booking::id($booking_target['id'])
@@ -1127,7 +1127,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_funding_do-transfer', ['id' => $funding_original['id'] , 'booking_id' => $booking_target['id'] ]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-transfer: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             $booking_target = Booking::id($booking_target['id'])
@@ -1199,7 +1199,7 @@ $tests = [
                 eQual::run('do', 'sale_booking_funding_do-pay-remove', ['id' => $funding['id']]);
             }
             catch(Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_funding_do-pay-remove: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             Booking::id($booking['id'])->update(['status' => 'quote'])->delete(true);

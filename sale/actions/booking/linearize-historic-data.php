@@ -244,8 +244,8 @@ foreach($historic_data['M_Resa'] as $resa) {
         'comment'                => str_replace(['\"'], "''", $resa['Comment']),
         'date_from'              => $resa['Date_Debut'],
         'date_to'                => $resa['Date_Fin'],
-        'price_ex_vat'           => number_format(str_replace('.', '', $resa['MtHt']) / 10000, 4, ',', '.'),
-        'price_inc_vat'          => number_format(str_replace('.', '', $resa['Tot_Paye']) / 10000, 4, ',', '.'),
+        'price_ex_vat'           => number_format((float) str_replace('.', '', $resa['MtHt']) / 10000, 4, ',', '.'),
+        'price_inc_vat'          => number_format((float) str_replace('.', '', $resa['Tot_Paye']) / 10000, 4, ',', '.'),
         'invoice_id'             => $resa['Num_Facture'],
         'center_alpha_code'      => $resa['Code_Centre'],
         'center_name'            => $centers_map[$resa['Code_Centre']]['name'],
@@ -275,7 +275,7 @@ foreach($historic_data['M_Resa'] as $resa) {
         $regl = $historic_data['M_Reglement'][$regl_id];
         $regl_client = $historic_data['R_Client'][$regl['Cle_Client']];
 
-        $booking['payment_'.($index + 1).'_amount'] = number_format(str_replace('.', '', $regl['Montant']) / 10000, 4, ',', '.');
+        $booking['payment_'.($index + 1).'_amount'] = number_format((float) str_replace('.', '', $regl['Montant']) / 10000, 4, ',', '.');
         $booking['payment_'.($index + 1).'_date'] = $regl['DateReg'];
         $booking['payment_'.($index + 1).'_customer_name'] = $regl_client['Nom_Client'];
     }

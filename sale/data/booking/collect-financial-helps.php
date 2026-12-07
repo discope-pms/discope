@@ -47,11 +47,11 @@ use sale\catalog\Product;
 
 $setting_financial_help_products = Setting::get_value('sale', 'booking', 'financial_helps_products', '');
 
-$financial_helps_products = explode(',', $setting_financial_help_products);
-
-if($financial_helps_products === false) {
+if(empty($setting_financial_help_products)) {
     throw new Exception("financial_helps_products_not_configured", EQ_ERROR_INVALID_CONFIG);
 }
+
+$financial_helps_products = explode(',', $setting_financial_help_products);
 
 $products_ids = Product::search(['sku', 'in', $financial_helps_products])->ids();
 if(empty($products_ids)) {

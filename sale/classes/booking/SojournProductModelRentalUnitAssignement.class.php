@@ -201,17 +201,6 @@ class SojournProductModelRentalUnitAssignement extends Model {
             ['sojourn_product_model_id', 'rental_unit_id']
         ];
     }
-
-    /**
-     * Check wether an object can be created.
-     * These tests come in addition to the unique constraints return by method `getUnique()`.
-     * This method can be overridden to define a more precise set of tests.
-     *
-     * @param  ObjectManager    $om         ObjectManager instance.
-     * @param  array            $values     Associative array holding the values to be assigned to the new instance (not all fields might be set).
-     * @param  string           $lang       Language in which multilang fields are being updated.
-     * @return array            Returns an associative array mapping fields with their error messages. An empty array means that object has been successfully processed and can be created.
-     */
     public static function cancreate($om, $values, $lang) {
         // #memo - for flexibility, we allow creation of SPMA at any time
         /*
@@ -257,15 +246,7 @@ class SojournProductModelRentalUnitAssignement extends Model {
         return parent::canupdate($om, $oids, $values, $lang);
     }
 
-    /**
-     * Check whether an object can be deleted, and perform some additional operations if necessary.
-     * This method can be overridden to define a more precise set of tests.
-     *
-     * @param  object   $om         ObjectManager instance.
-     * @param  array    $oids       List of objects identifiers.
-     * @return boolean  Returns an associative array mapping fields with their error messages. An empty array means that object has been successfully processed and can be deleted.
-     */
-    public static function candelete($om, $oids) {
+    public static function candelete($om, $oids): array {
         $assignments = $om->read(self::getType(), $oids, ['booking_id.status', 'booking_line_group_id.is_extra']);
         if($assignments > 0) {
             foreach($assignments as $assignment) {

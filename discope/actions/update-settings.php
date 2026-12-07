@@ -7,7 +7,7 @@ use core\setting\Setting;
     'params'        => [],
     'access'        => [
         'visibility'    => 'protected',
-        'groups'        => ['admins'],
+        'groups'        => ['admins']
     ],
     'response'      => [
         'content-type'  => 'application/json',
@@ -17,6 +17,9 @@ use core\setting\Setting;
     'providers'     => ['context']
 ]);
 
+/**
+ * @var \equal\php\Context $context
+ */
 ['context' => $context] = $providers;
 
 $sections = [

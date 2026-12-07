@@ -196,15 +196,7 @@ foreach($rental_units as $id => $rental_unit) {
 }
 
 foreach($rental_units as $id => $rental_unit) {
-    $rental_unit_has_consumptions = false;
-    foreach($map_rental_units_dates_consumptions[$id] as $date_index => $consumptions) {
-        if(!empty($consumptions)) {
-            $rental_unit_has_consumptions = true;
-            break;
-        }
-    }
-
-    if(!$rental_unit_has_consumptions) {
+    if(empty($map_rental_units_dates_consumptions[$id])) {
         unset($rental_units[$id]);
     }
 }
@@ -224,7 +216,6 @@ try {
     $loader = new TwigFilesystemLoader(EQ_BASEDIR . "/packages/{$package}/views/");
     $twig = new TwigEnvironment($loader);
 
-    /**  @var ExtensionInterface $extension **/
     $extension  = new IntlExtension();
     $twig->addExtension($extension);
 

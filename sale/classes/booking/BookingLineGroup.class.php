@@ -452,18 +452,16 @@ class BookingLineGroup extends Model {
                     // remove any previously set assignments
                     $om->delete(BookingLineGroupAgeRangeAssignment::getType(), $group['age_range_assignments_ids'], true);
 
-                    if($group['is_sojourn']) {
-                        $adults_age_range_id = Setting::get_value('sale', 'organization', 'age_range_default', 1);
+                    $adults_age_range_id = Setting::get_value('sale', 'organization', 'age_range_default', 1);
 
-                        // create default age_range assignment
-                        $assignment = [
-                            'age_range_id'          => $adults_age_range_id,
-                            'booking_line_group_id' => $gid,
-                            'booking_id'            => $group['booking_id'],
-                            'qty'                   => $group['nb_pers']
-                        ];
-                        $om->create(BookingLineGroupAgeRangeAssignment::getType(), $assignment, $lang);
-                    }
+                    // create default age_range assignment
+                    $assignment = [
+                        'age_range_id'          => $adults_age_range_id,
+                        'booking_line_group_id' => $gid,
+                        'booking_id'            => $group['booking_id'],
+                        'qty'                   => $group['nb_pers']
+                    ];
+                    $om->create(BookingLineGroupAgeRangeAssignment::getType(), $assignment, $lang);
                 }
                 $gr = BookingLineGroup::id($gid)->read(['booking_lines_ids'])->first(true);
                 // re-compute bookinglines quantities
@@ -1225,17 +1223,14 @@ class BookingLineGroup extends Model {
                         }
                     }
 
-                    if(isset($values['date_from'], $values['date_from'])) {
+                    if(isset($values['date_from'], $values['date_to'])) {
                         if($values['date_from'] > $values['date_to']) {
-                            return ['date_from' => ['invalid_daterange' => 'Start date must be lower or equal to Start date.']];
-                        }
-                        if($values['date_to'] < $values['date_from']) {
-                            return ['date_to' => ['invalid_daterange' => 'End date must be greater or equal to Start date.']];
+                            return ['date_from' => ['invalid_daterange' => 'Start date must be lower or equal to End date.']];
                         }
                     }
                     else {
                         if(isset($values['date_from'], $group['date_to']) && $values['date_from'] > $group['date_to']) {
-                            return ['date_from' => ['invalid_daterange' => 'Start date must be lower or equal to Start date.']];
+                            return ['date_from' => ['invalid_daterange' => 'Start date must be lower or equal to End date.']];
                         }
 
                         if(isset($values['date_to'], $group['date_from']) && $values['date_to'] < $group['date_from']) {
@@ -1492,7 +1487,7 @@ class BookingLineGroup extends Model {
                             $value = "'$value'";
                         }
                         trigger_error(" testing {$operand} {$operator} {$value}", QN_REPORT_DEBUG);
-                        $valid = $valid && (bool) eval("return ( {$operand} {$operator} {$value});");
+                        $valid = (bool) eval("return ( {$operand} {$operator} {$value});");
                         if(!$valid) break;
                     }
                     if($valid) {
@@ -1802,7 +1797,7 @@ class BookingLineGroup extends Model {
                             $value = "'$value'";
                         }
                         trigger_error(" testing {$operand} {$operator} {$value}", QN_REPORT_DEBUG);
-                        $valid = $valid && (bool) eval("return ( {$operand} {$operator} {$value});");
+                        $valid = (bool) eval("return ( {$operand} {$operator} {$value});");
                         if(!$valid) break;
                     }
                     if($valid) {
@@ -2150,6 +2145,8 @@ class BookingLineGroup extends Model {
                     if(strpos($schedule_default_value, ':')) {
                         $parts = explode('-', $schedule_default_value);
                         list($hour_from, $minute_from) = explode(':', $parts[0]);
+                        $hour_from = (int) $hour_from;
+                        $minute_from = (int) $minute_from;
                         list($hour_to, $minute_to) = [$hour_from+1, $minute_from];
                         if(count($parts) > 1) {
                             list($hour_to, $minute_to) = explode(':', $parts[1]);
@@ -2400,6 +2397,8 @@ class BookingLineGroup extends Model {
                             if(strpos($schedule_default_value, ':')) {
                                 $parts = explode('-', $schedule_default_value);
                                 list($hour_from, $minute_from) = explode(':', $parts[0]);
+                                $hour_from = (int) $hour_from;
+                                $minute_from = (int) $minute_from;
                                 list($hour_to, $minute_to) = [$hour_from+1, $minute_from];
                                 if(count($parts) > 1) {
                                     list($hour_to, $minute_to) = explode(':', $parts[1]);
@@ -3732,9 +3731,9 @@ class BookingLineGroup extends Model {
                     if(strlen($schedule)) {
                         $times = explode('-', $schedule);
                         $parts = explode(':', $times[0]);
-                        $schedule_from = ($parts[0] * 3600) + ($parts[1] * 60);
+                        $schedule_from = ((int) $parts[0] * 3600) + ((int) $parts[1] * 60);
                         $parts = explode(':', $times[1]);
-                        $schedule_to = ($parts[0] * 3600) + ($parts[1] * 60);
+                        $schedule_to = ((int) $parts[0] * 3600) + ((int) $parts[1] * 60);
                         // update the parent group schedule
                         $om->update(self::getType(), $id, ['time_from' => $schedule_from, 'time_to' => $schedule_to]);
                         break;
@@ -3943,7 +3942,7 @@ class BookingLineGroup extends Model {
                         $value = "'$value'";
                     }
                     trigger_error(" testing {$operand} {$operator} {$value}", QN_REPORT_DEBUG);
-                    $valid = $valid && (bool) eval("return ( {$operand} {$operator} {$value});");
+                    $valid = (bool) eval("return ( {$operand} {$operator} {$value});");
                     if(!$valid) {
                         break;
                     }
@@ -3988,7 +3987,7 @@ class BookingLineGroup extends Model {
                     // prevent adding autosale products for which a price could not be retrieved (invoices with lines without accounting rule are invalid)
                     if($lines > 0 && count($lines)) {
                         $line = reset($lines);
-                        if(!isset($line['price_id']) || is_null($line['price_id']) || $line['price_id.price'] <= 0.01) {
+                        if(!isset($line['price_id']) || $line['price_id.price'] <= 0.01) {
                             $om->delete(BookingLine::getType(), $line_id, true);
                         }
                     }
@@ -4229,7 +4228,7 @@ class BookingLineGroup extends Model {
                         $value = "'$value'";
                     }
                     trigger_error(" testing {$operand} {$operator} {$value}", QN_REPORT_DEBUG);
-                    $valid = $valid && (bool) eval("return ( {$operand} {$operator} {$value});");
+                    $valid = (bool) eval("return ( {$operand} {$operator} {$value});");
                     if(!$valid) break;
                 }
                 if($valid) {

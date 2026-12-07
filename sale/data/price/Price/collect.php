@@ -76,7 +76,6 @@ use sale\price\PriceList;
 */
 
 $domain = $params['domain'];
-$prices_ids = [];
 
 if(!empty($params['name'])) {
     $keywords = explode(' ', trim($params['name']));
@@ -122,10 +121,6 @@ if(isset($params['center_id']) && $params['center_id'] > 0) {
             $domain = Domain::conditionAdd($domain, ['price_list_id', 'in', $price_lists_ids]);
         }
     }
-}
-
-if(count($prices_ids)) {
-    $domain = Domain::conditionAdd($domain, ['id', 'in', $prices_ids]);
 }
 
 $params['domain'] = $domain;

@@ -47,7 +47,7 @@ $tests = [
             try {
                 eQual::run('do', 'sale_booking_do-archive', [ 'id' => $booking['id'] ]);
             } catch (Exception $e) {
-                $e->getMessage();
+                trigger_error("APP::error while running sale_booking_do-archive: ".$e->getMessage(), EQ_REPORT_ERROR);
             }
 
             return $booking['id'];

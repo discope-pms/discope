@@ -37,7 +37,6 @@ use sale\booking\Booking;
 ['context' => $context] = $providers;
 
 // read booking object
-/** @var Booking */
 $booking = Booking::id($params['id'])
                   ->read(['id', 'name', 'status'])
                   ->first(true);
