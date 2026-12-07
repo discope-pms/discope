@@ -4,6 +4,16 @@
     "access": {
         "groups": ["sale.default.user"]
     },
+    "header": {
+        "selection": {
+            "actions": [
+                {
+                    "id": "ACTION.CLONE",
+                    "visible": false
+                }
+            ]
+        }
+    },
     "layout": {
         "items": [
             {
