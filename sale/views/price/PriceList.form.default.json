@@ -4,6 +4,14 @@
     "access": {
         "groups": ["sale.default.user"]
     },
+    "actions": [
+        {
+            "id": "action.clone",
+            "label": "Clone",
+            "description": "Clone the price list and its prices.",
+            "controller": "sale_price_PriceList_clone"
+        }
+    ],
     "layout": {
         "groups": [
             {

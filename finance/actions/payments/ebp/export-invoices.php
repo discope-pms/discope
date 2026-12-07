@@ -126,6 +126,16 @@ if(is_null($downpayment_product)) {
     throw new Exception("unknown_downpayment_product", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
+$price_fields = [
+    'id',
+    'accounting_rule_id' => [
+        'accounting_rule_line_ids' => [
+            'account_id' => ['code'],
+            'share'
+        ]
+    ]
+];
+
 $invoices = Invoice::search([
             [
                 ['is_exported', '=', false],
@@ -163,18 +173,11 @@ $invoices = Invoice::search([
             'name',
             'total',
             'price',
+            'is_supply',
             'product_id',
-            'price_id' => [
-                'id',
-                'vat_rate',
-                'accounting_rule_id' => [
-                    'accounting_rule_line_ids' => [
-                        'account_id' => [
-                            'code'
-                        ],
-                        'share'
-                    ]
-                ]
+            'price_id' => $price_fields,
+            'booking_activity_id' => [
+                'activity_booking_line_id' => ['price_id' => $price_fields]
             ]
         ]
     ])
@@ -247,7 +250,14 @@ if(!empty($invoices)) {
                 $added++;
             }
             else {
-                foreach($line['price_id']['accounting_rule_id']['accounting_rule_line_ids'] as $rule_line) {
+                $price = $line['price_id'];
+
+                // #memo - In case of an activity's supply, we must use the price of the activity
+                if($line['is_supply'] && isset($line['booking_activity_id']['activity_booking_line_id']['price_id'])) {
+                    $price = $line['booking_activity_id']['activity_booking_line_id']['price_id'];
+                }
+
+                foreach($price['accounting_rule_id']['accounting_rule_line_ids'] ?? [] as $rule_line) {
                     $data[] = [
                         $entry_num,
                         date('dmY', $invoice['date']),
