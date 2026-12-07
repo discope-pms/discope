@@ -31,14 +31,13 @@ use sale\camp\Enrollment;
         'charset'       => 'utf-8',
         'accept-origin' => '*'
     ],
-    'providers'     => ['context', 'dispatch']
+    'providers'     => ['context']
 ]);
 
 /**
- * @var \equal\php\Context          $context
- * @var \equal\dispatch\Dispatcher  $dispatch
+ * @var \equal\php\Context $context
  */
-['context' => $context, 'dispatch' => $dispatch] = $providers;
+['context' => $context] = $providers;
 
 $enrollment = Enrollment::id($params['id'])
     ->read(['status', 'all_documents_received', 'payment_status', 'camp_id' => ['center_office_id']])
