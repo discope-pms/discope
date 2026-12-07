@@ -1223,17 +1223,14 @@ class BookingLineGroup extends Model {
                         }
                     }
 
-                    if(isset($values['date_from'], $values['date_from'])) {
+                    if(isset($values['date_from'], $values['date_to'])) {
                         if($values['date_from'] > $values['date_to']) {
-                            return ['date_from' => ['invalid_daterange' => 'Start date must be lower or equal to Start date.']];
-                        }
-                        if($values['date_to'] < $values['date_from']) {
-                            return ['date_to' => ['invalid_daterange' => 'End date must be greater or equal to Start date.']];
+                            return ['date_from' => ['invalid_daterange' => 'Start date must be lower or equal to End date.']];
                         }
                     }
                     else {
                         if(isset($values['date_from'], $group['date_to']) && $values['date_from'] > $group['date_to']) {
-                            return ['date_from' => ['invalid_daterange' => 'Start date must be lower or equal to Start date.']];
+                            return ['date_from' => ['invalid_daterange' => 'Start date must be lower or equal to End date.']];
                         }
 
                         if(isset($values['date_to'], $group['date_from']) && $values['date_to'] < $group['date_from']) {

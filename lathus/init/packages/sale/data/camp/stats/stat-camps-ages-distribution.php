@@ -236,7 +236,7 @@ usort($result, function($a, $b) {
     if($result === 0) {
         $result = strcmp($a['camp'], $b['camp']);
         if($result === 0) {
-            return strcmp($a['age'], $b['age']);
+            return strnatcmp($a['age_range'], $b['age_range']);
         }
     }
     return $result;
