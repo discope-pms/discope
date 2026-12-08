@@ -138,17 +138,22 @@ $clonePriceList = PriceList::create([
     ->first();
 
 foreach($pricesToClone as $price) {
-    Price::create([
-        'price_list_id'          => $clonePriceList['id'],
-        'price'                  => $price['price'] ?? 0.0,
-        'type'                   => $price['type'],
-        'calculation_method_id'  => $price['calculation_method_id'],
-        'accounting_rule_id'     => $price['accounting_rule_id'],
-        'analytic_section_id'    => $price['analytic_section_id'],
-        'product_id'             => $price['product_id'],
-        'has_rate_class'         => $price['has_rate_class'],
-        'rate_class_id'          => $price['rate_class_id']
-    ]);
+    try {
+        Price::create([
+            'price_list_id'          => $clonePriceList['id'],
+            'price'                  => $price['price'] ?? 0.0,
+            'type'                   => $price['type'],
+            'calculation_method_id'  => $price['calculation_method_id'],
+            'accounting_rule_id'     => $price['accounting_rule_id'],
+            'analytic_section_id'    => $price['analytic_section_id'],
+            'product_id'             => $price['product_id'],
+            'has_rate_class'         => $price['has_rate_class'],
+            'rate_class_id'          => $price['rate_class_id']
+        ]);
+    }
+    catch(Exception $e) {
+        trigger_error("ORM::error while creating price - ".$e->getMessage(), EQ_REPORT_DEBUG);
+    }
 }
 
 $context
