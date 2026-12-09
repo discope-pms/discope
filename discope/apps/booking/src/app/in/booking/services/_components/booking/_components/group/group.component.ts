@@ -356,9 +356,10 @@ export class BookingServicesBookingGroupComponent
 
     private initBookingMealsDays() {
         this.bookingMealsDays = [];
-        let date = new Date(this.instance.date_from);
+        const date = new Date(this.instance.date_from);
         const dateTo = new Date(this.instance.date_to);
         while(date <= dateTo) {
+            const day = date.toISOString().split('T')[0];
             const bookingMealDay: BookingMealDay = {
                 date: new Date(date),
                 B: null,
@@ -369,8 +370,8 @@ export class BookingServicesBookingGroupComponent
             };
 
             for(let bookingMeal of this.instance.booking_meals_ids as BookingMeal[]) {
-                let mealDate = new Date(bookingMeal.date).toISOString().split('T')[0];
-                if(mealDate !== date.toISOString().split('T')[0]) {
+                const mealDate = new Date(bookingMeal.date).toISOString().split('T')[0];
+                if(mealDate !== day) {
                     continue;
                 }
 
@@ -384,7 +385,8 @@ export class BookingServicesBookingGroupComponent
 
             this.bookingMealsDays.push(bookingMealDay);
 
-            date.setDate(date.getDate() + 1);
+            // API dates are at UTC midnight, so advance in UTC across DST changes.
+            date.setUTCDate(date.getUTCDate() + 1);
         }
     }
 
