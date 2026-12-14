@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Subject } from 'rxjs';
 import { ContextService } from 'sb-shared-lib';

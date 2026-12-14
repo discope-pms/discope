@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, OnInit  } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params, Router  } from '@angular/router';
 import { ContextService } from 'sb-shared-lib';
 
@@ -8,7 +8,7 @@ import { ContextService } from 'sb-shared-lib';
     templateUrl: 'app.component.html',
     styleUrls: ['app.component.scss']
 })
-export class AppComponent implements OnInit  {
+export class AppComponent implements OnInit, AfterViewInit  {
 
     public ready: boolean = false;
 
