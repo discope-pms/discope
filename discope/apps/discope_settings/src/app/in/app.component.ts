@@ -1,4 +1,6 @@
-import { Component, OnInit, NgZone  } from '@angular/core';
+import { Location } from '@angular/common';
+import { Component, OnInit  } from '@angular/core';
+import { ActivatedRoute, Params, Router  } from '@angular/router';
 import { ContextService } from 'sb-shared-lib';
 
 @Component({
@@ -10,27 +12,63 @@ export class AppComponent implements OnInit  {
 
     public ready: boolean = false;
 
+    // private descriptor: any = { route: "/settings/core" };
+    private descriptor: any = null;
+
+    private viewInitialized: boolean = false;
+    private removeContextFromUrl: boolean = false;
+
     constructor(
         private context: ContextService,
-        private zone: NgZone
+        private location: Location,
+        private route: ActivatedRoute,
+        private router: Router
     ) {}
-
-    private getDescriptor() {
-        return {
-            route: "/settings/core"
-        };
-    }
 
     public ngOnInit() {
         this.context.ready.subscribe( (ready:boolean) => {
             this.ready = ready;
+        });
+
+        this.route.queryParams.subscribe((queryParams: Params) => {
+            if(queryParams?.context) {
+                try {
+                    const descriptor = JSON.parse(queryParams.context);
+                    this.descriptor = descriptor.context ? descriptor : { context: descriptor };
+                    this.removeContextFromUrl = true;
+
+                    if(this.viewInitialized) {
+                        this.loadDescriptor();
+                    }
+                }
+                catch(error) {
+                    console.warn('Invalid context query parameter.');
+                }
+            }
         });
     }
 
     public ngAfterViewInit() {
         console.log('AppComponent::ngAfterViewInit');
 
-        // this.context.change(this.getDescriptor());
+        this.viewInitialized = true;
+        if(this.descriptor) {
+            this.loadDescriptor();
+        }
     }
 
+    private loadDescriptor(): void {
+        this.context.change(this.descriptor);
+
+        if(this.removeContextFromUrl) {
+            const urlTree = this.router.createUrlTree([], {
+                relativeTo: this.route,
+                queryParams: { context: null },
+                queryParamsHandling: 'merge'
+            });
+
+            this.location.replaceState(this.router.serializeUrl(urlTree));
+            this.removeContextFromUrl = false;
+        }
+    }
 }
