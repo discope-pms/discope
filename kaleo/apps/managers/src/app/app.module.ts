@@ -13,9 +13,22 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppRootComponent } from './app.root.component';
 import { AppComponent } from './in/app.component';
 import { LayoutComponent } from './in/_layout/layout/layout.component';
-import { SignInComponent } from './in/auth/sign-in/sign-in.component';
 import { UserSettingsComponent } from './in/user-settings/user-settings.component';
 import { AppSharedComponentsModule } from './in/_components/shared-components.module';
+
+import { AuthRecoverPasswordComponent } from './in/auth/recover/password/auth.recover.password.component';
+import { AuthRecoverUsernameComponent } from './in/auth/recover/username/auth.recover.username.component';
+import { AuthSigninComponent } from './in/auth/signin/auth.signin.component';
+import { AuthSigninPasswordComponent } from './in/auth/signin/password/auth.signin.password.component';
+import { AuthSigninPasskeyComponent } from './in/auth/signin/passkey/auth.signin.passkey.component';
+import { AuthSigninPasskeyCreateFirstComponent } from './in/auth/signin/passkey-create-first/auth.signin.passkey-create-first.component';
+import { AuthSigninTotpkeyCreateFirstComponent } from './in/auth/signin/totpkey-create-first/auth.signin.totpkey-create-first.component';
+import { AuthLevelComponent } from './in/auth/level/auth.level.component';
+import { AuthResetComponent } from './in/auth/reset/auth.reset.component';
+import { AuthSignupComponent } from './in/auth/signup/auth.signup.component';
+import { AuthSignupSentComponent } from './in/auth/signup/sent/auth.signup.sent.component';
+import { AuthSigninTotpComponent } from './in/auth/signin/totp/auth.signin.totp.component';
+import { AuthSigninEmailOtpComponent } from './in/auth/signin/email-otp/auth.signin.email-otp.component';
 
 import { AppSharedPipesModule } from './_pipes/shared-pipes.module';
 import { TranslationService } from './_services/translation.service';
@@ -36,8 +49,20 @@ registerLocaleData(localeFr);
         AppRootComponent,
         AppComponent,
         LayoutComponent,
-        SignInComponent,
-        UserSettingsComponent
+        UserSettingsComponent,
+        AuthRecoverPasswordComponent,
+        AuthRecoverUsernameComponent,
+        AuthSigninComponent,
+        AuthSigninPasswordComponent,
+        AuthSigninPasskeyComponent,
+        AuthSigninPasskeyCreateFirstComponent,
+        AuthSigninTotpkeyCreateFirstComponent,
+        AuthLevelComponent,
+        AuthResetComponent,
+        AuthSignupComponent,
+        AuthSignupSentComponent,
+        AuthSigninTotpComponent,
+        AuthSigninEmailOtpComponent
     ],
     imports: [
         AppRoutingModule,

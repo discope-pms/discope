@@ -44,7 +44,7 @@ export class AppRootComponent implements OnInit {
             await this.auth.authenticate();
             await this.router.navigate(['/bookings/pending']);
         } catch (e: any) {
-            await this.router.navigate(['/auth/sign-in']);
+            await this.router.navigate(['/auth/signin']);
         }
     }
 }

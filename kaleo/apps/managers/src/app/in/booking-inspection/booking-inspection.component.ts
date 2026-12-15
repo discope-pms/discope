@@ -95,7 +95,7 @@ export class BookingInspectionComponent implements OnInit  {
             customerDisplayName: customerIdentity.display_name
         };
 
-        this.titleStr = this.translation.translateWithVar('BOOKING_INSPECTION_TITLE', { bookingName: booking.name });
+        this.titleStr = this.translation.translate('BOOKING_INSPECTION_TITLE', { bookingName: booking.name });
         this.checkStr = bookingInspection.type_inspection === 'checkedin' ? 'check in' : 'check out';
     }
 

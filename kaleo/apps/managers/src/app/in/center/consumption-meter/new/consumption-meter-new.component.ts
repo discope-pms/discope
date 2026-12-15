@@ -89,7 +89,7 @@ export class ConsumptionMeterNewComponent implements OnInit  {
         this.destroy$.complete();
     }
 
-    private validatorEanRequiredIfHasEan(group: FormGroup) {
+    private validatorEanRequiredIfHasEan(group: FormGroup): any {
         const hasEanControl = group.get('has_ean');
         const meterEanControl = group.get('meter_ean');
 

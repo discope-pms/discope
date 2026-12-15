@@ -10,7 +10,7 @@ export class TranslatePipe implements PipeTransform {
         private translationService: TranslationService
     ) {}
 
-    public transform(value: string, lang: string|null = null): string {
-        return this.translationService.translate(value, lang);
+    public transform(value: string, langOrValues: string|{ [key: string]: any }|null = null, lang: string|null = null): string {
+        return this.translationService.translate(value, langOrValues, lang);
     }
 }
