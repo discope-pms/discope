@@ -7,6 +7,7 @@
 
 use communication\Template;
 use core\Mail;
+use discope\setting\Setting;
 use equal\email\EmailMessage;
 use sale\booking\Booking;
 use sale\booking\GuestList;
@@ -192,10 +193,12 @@ $message
 
 Mail::queue($message, 'sale\booking\Booking', $booking['id']);
 
-// schedule a task in 10 days to check that composition has been received
+$remind_delay = Setting::get_value('sale', 'features', 'booking.guestlist.remind_delay', 10);
+
+// schedule a task to check that the guest list has been submitted
 $cron->schedule(
         "booking.guest.email.send.{$booking['id']}",
-        time() + 10 * 86400,
+        time() + $remind_delay * 86400,
         'sale_booking_guests_list_check-sent',
         [ 'id' => $booking['id']]
     );
