@@ -14,6 +14,10 @@
             "label": "Stats Réservation",
             "help": ""
         },
+        "stats.booking.consumption.ureba": {
+            "label": "Stats UREBA",
+            "help": ""
+        },
         "stats.sale": {
             "label": "Stats Ventes",
             "help": ""

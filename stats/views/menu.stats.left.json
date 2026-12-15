@@ -132,6 +132,16 @@
                         }
                     },
                     {
+                        "id": "stats.booking.consumption.ureba",
+                        "type": "entry",
+                        "label": "UREBA energy consumption",
+                        "description": "",
+                        "context": {
+                            "entity": "sale\\booking\\stats\\stat-consumption-reading",
+                            "view": "list.default"
+                        }
+                    },
+                    {
                         "id": "stats.booking.total_bookings.theorical_max",
                         "type": "entry",
                         "label": "Nuitées Max Théorique",
