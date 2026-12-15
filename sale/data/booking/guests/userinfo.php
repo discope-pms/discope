@@ -18,7 +18,7 @@ use sale\booking\Booking;
         'accept-origin' => '*',
         'errors'        => ['invalid_token', 'malformed_token', 'expired_token']
     ],
-    'constants'     => ['AUTH_SECRET_KEY', 'DEFAULT_LANG'],
+    'constants'     => ['DEFAULT_LANG'],
     'providers'     => ['context', 'auth']
 ]);
 
@@ -30,7 +30,7 @@ use sale\booking\Booking;
 
 $request = $context->getHttpRequest();
 $jwt = $request->cookie('guest_access_token');
-$check = $auth->verifyToken($jwt, constant('AUTH_SECRET_KEY'));
+$check = $auth->verifyToken($jwt);
 
 if($check === false || $check <= 0) {
     throw new Exception('invalid_token', EQ_ERROR_NOT_ALLOWED);
