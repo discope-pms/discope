@@ -8,7 +8,7 @@
 use sale\booking\Booking;
 
 [$params, $providers] = eQual::announce([
-    'description'   => "Check if the guest List sent has been sent by the client 10 days after sending it.",
+    'description'   => "Check whether the guest list has been submitted after the configured reminder delay.",
     'params'        => [
         'id' => [
             'type'          => 'integer',
