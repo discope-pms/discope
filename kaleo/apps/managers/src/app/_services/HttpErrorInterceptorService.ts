@@ -18,7 +18,7 @@ export class HttpErrorInterceptorService implements HttpInterceptor {
             catchError((error: HttpErrorResponse) => {
                 if (error.status === 403) {
                     // Redirect to the sign-in page
-                    this.router.navigate(['/auth/sign-in']);
+                    this.router.navigate(['/auth/signin']);
                 }
                 return throwError(error);
             })

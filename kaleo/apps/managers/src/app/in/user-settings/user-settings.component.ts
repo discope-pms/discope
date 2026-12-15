@@ -48,7 +48,7 @@ export class UserSettingsComponent implements OnInit  {
     public async signOut() {
         await this.auth.signOut();
 
-        this.router.navigate(['/auth/sign-in']);
+        this.router.navigate(['/auth/signin']);
     }
 
     public changeLang(lang: AvailableLang) {

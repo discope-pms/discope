@@ -39,18 +39,22 @@ export class TranslationService {
         return this._selectedLang;
     }
 
-    public translate(resource_id: string, lang: string|null = null): string {
+    public translate(resource_id: string, langOrValues: string|{ [key: string]: any }|null = null, lang: string|null = null): string {
         if(!lang) {
             lang = this._selectedLang;
+        }
+
+        if(langOrValues !== null && typeof langOrValues === 'object') {
+            return this.translateWithVar(resource_id, langOrValues, lang);
         }
 
         const specificLang = translations[lang];
         const genericLang = translations[lang.split('_')[0]];
 
-        if (specificLang && specificLang[resource_id]) {
+        if(specificLang && specificLang[resource_id]) {
             return specificLang[resource_id];
         }
-        else if (genericLang && genericLang[resource_id]) {
+        else if(genericLang && genericLang[resource_id]) {
             return genericLang[resource_id];
         }
         else {
@@ -58,7 +62,7 @@ export class TranslationService {
         }
     }
 
-    public translateWithVar(resource_id: string, values:  { [key: string]: any }, lang: string|null = null) {
+    private translateWithVar(resource_id: string, values:  { [key: string]: any }, lang: string|null = null) {
         if(!lang) {
             lang = this._selectedLang;
         }
