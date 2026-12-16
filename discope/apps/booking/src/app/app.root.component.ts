@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 
 import { ContextService, ApiService, AuthService, EnvService} from 'sb-shared-lib';
 import { UserClass } from 'sb-shared-lib/lib/classes/user.class';
+import { ContextUrlService } from './_services/context-url.service';
 
 import * as $ from 'jquery';
 import { type } from 'jquery';
@@ -37,7 +38,8 @@ export class AppRootComponent implements OnInit {
         private context: ContextService,
         private api: ApiService,
         private auth: AuthService,
-        private env: EnvService
+        private env: EnvService,
+        private contextUrl: ContextUrlService
     ) {}
 
 
@@ -45,6 +47,7 @@ export class AppRootComponent implements OnInit {
 
     public async ngOnInit() {
         console.debug('AppRootComponent::Bootstrapping Booking App');
+        this.contextUrl.start();
         this.lower_screen_resolution = window.innerWidth < 1152;
 
         window.onresize = () => {

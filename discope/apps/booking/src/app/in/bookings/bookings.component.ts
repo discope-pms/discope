@@ -1,5 +1,5 @@
 import { Component, OnInit, AfterViewInit, OnDestroy, HostListener, ElementRef } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Params } from '@angular/router';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
 import { ContextService } from 'sb-shared-lib';
@@ -20,7 +20,7 @@ export class BookingsComponent implements OnInit, AfterViewInit, OnDestroy {
     // flag telling if the route to which the component is associated with is currently active (amongst routes defined in first parent routing module)
     private active = false;
 
-    private default_descriptor: any = {
+    private descriptor: any = {
         // route is current ng route
         context: {
             entity: 'sale\\booking\\Booking',
@@ -29,6 +29,8 @@ export class BookingsComponent implements OnInit, AfterViewInit, OnDestroy {
             sort: "desc"
         }
     };
+
+    private viewInitialized: boolean = false;
 
     constructor(
         private route: ActivatedRoute,
@@ -45,11 +47,8 @@ export class BookingsComponent implements OnInit, AfterViewInit, OnDestroy {
         console.log('BookingsComponent::ngAfterViewInit');
 
         this.context.setTarget('#sb-container-bookings');
-        const descriptor = this.context.getDescriptor();
-        if(!Object.keys(descriptor.context).length) {
-            console.log('BookingComponent : requesting change', this.default_descriptor);
-            this.context.change(this.default_descriptor);
-        }
+        this.viewInitialized = true;
+        this.loadDescriptor();
 
         this.active = true;
     }
@@ -59,6 +58,22 @@ export class BookingsComponent implements OnInit, AfterViewInit, OnDestroy {
 
         this.context.ready.pipe(takeUntil(this.ngUnsubscribe)).subscribe( (ready:boolean) => {
             this.ready = ready;
+        });
+
+        this.route.queryParams.pipe(takeUntil(this.ngUnsubscribe)).subscribe( (queryParams: Params) => {
+            if(queryParams?.context) {
+                try {
+                    const descriptor = JSON.parse(queryParams.context);
+                    this.descriptor = descriptor.context ? descriptor : { context: descriptor };
+
+                    if(this.viewInitialized) {
+                        this.loadDescriptor();
+                    }
+                }
+                catch(error) {
+                    console.warn('Invalid context query parameter.');
+                }
+            }
         });
 
         // once view is ready, subscribe to route changes
@@ -72,9 +87,12 @@ export class BookingsComponent implements OnInit, AfterViewInit, OnDestroy {
             const descriptor = this.context.getDescriptor();
             if(descriptor.hasOwnProperty('context') && !Object.keys(descriptor.context).length && this.active) {
                 this.ready = false;
-                this.context.change(this.default_descriptor);
+                this.loadDescriptor();
             }
         });
     }
 
+    private loadDescriptor(): void {
+        this.context.change(this.descriptor);
+    }
 }

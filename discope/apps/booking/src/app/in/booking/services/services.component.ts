@@ -1,5 +1,7 @@
-import { Component, OnInit, AfterViewInit, ElementRef, ViewChild, Renderer2  } from '@angular/core';
+import { AfterViewInit, Component, OnInit, OnDestroy, ElementRef, ViewChild, Renderer2  } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 import { BookingApiService } from 'src/app/in/booking/_services/booking.api.service';
 import { ContextService, EqualUIService, EnvService } from 'sb-shared-lib';
 
@@ -38,7 +40,10 @@ export interface RentalUnitsSettings {
     templateUrl: 'services.component.html',
     styleUrls: ['services.component.scss']
 })
-export class BookingServicesComponent implements OnInit, AfterViewInit  {
+export class BookingServicesComponent implements OnInit, AfterViewInit, OnDestroy  {
+
+    // rx subject for unsubscribing subscriptions on destroy
+    private ngUnsubscribe = new Subject<void>();
 
     public booking: any = new Booking();
     public booking_id: number = 0;
@@ -104,7 +109,7 @@ export class BookingServicesComponent implements OnInit, AfterViewInit  {
 
         // when action is performed, we need to reload booking object
         // #memo - context change triggers sidemenu panes updates
-        this.context.getObservable().subscribe( async (descriptor:any) => {
+        this.context.getObservable().pipe(takeUntil(this.ngUnsubscribe)).subscribe( async (descriptor:any) => {
             if(this.ready) {
                 // reload booking
                 await this.load( Object.getOwnPropertyNames(new Booking()) );
@@ -119,7 +124,7 @@ export class BookingServicesComponent implements OnInit, AfterViewInit  {
         });
 
         // fetch the booking ID from the route
-        this.route.params.subscribe( async (params) => {
+        this.route.params.pipe(takeUntil(this.ngUnsubscribe)).subscribe( async (params) => {
             console.debug('BookingEditComponent : received routeParams change', params);
             if(params && params.hasOwnProperty('booking_id')) {
                 this.booking_id = <number> params['booking_id'];
@@ -147,6 +152,12 @@ export class BookingServicesComponent implements OnInit, AfterViewInit  {
         });
 
         this.loadDisplaySettings();
+    }
+
+    public ngOnDestroy() {
+        console.debug('BookingServicesComponent::ngOnDestroy');
+        this.ngUnsubscribe.next();
+        this.ngUnsubscribe.complete();
     }
 
     /**
