@@ -115,21 +115,35 @@ $getTemplatePartValueByName = function($parts, $part_name) {
 $booking = Booking::id($params['id'])
     ->read([
         'date_from',
-        'guest_list_id',
-        'customer_id'  => ['partner_identity_id' => ['lang_id' => ['code']]],
-        'contacts_ids' => ['type', 'email'],
-        'center_id'    => ['template_category_id']
+        'guest_list_id' => [
+            'status'
+        ],
+        'customer_id' => [
+            'partner_identity_id' => ['lang_id' => ['code']]
+        ],
+        'contacts_ids' => [
+            'type',
+            'email'
+        ],
+        'center_id' => [
+            'template_category_id'
+        ]
     ])
     ->first(true);
 
 if(!$booking) {
-    throw new Exception("unknown_booking", EQ_ERROR_UNKNOWN_OBJECT);
+    throw new Exception('unknown_booking', EQ_ERROR_UNKNOWN_OBJECT);
 }
 
-$guest_list_id = $booking['guest_list_id'];
-if(!$guest_list_id) {
-    $guest_list = GuestList::create(['booking_id' => $booking['id']])->first();
-    $guest_list_id = $guest_list['id'];
+$guest_list = $booking['guest_list_id'];
+if(!$guest_list) {
+    $guest_list = GuestList::create(['booking_id' => $booking['id']])
+        ->read(['status'])
+        ->first();
+}
+
+if($guest_list['status'] === 'sent') {
+    throw new Exception('guest_list_already_submitted', EQ_ERROR_NOT_ALLOWED);
 }
 
 if(empty($params['lang'])) {
