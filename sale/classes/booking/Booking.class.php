@@ -1719,7 +1719,8 @@ class Booking extends Model {
                 ]
             ],
             'booking_lines_groups_ids' => [
-                '@domain' => ['group_type', '=', 'sojourn']
+                '@domain' => ['group_type', '=', 'sojourn'],
+                'id'
             ]
         ]);
         foreach($self as $id => $booking) {
