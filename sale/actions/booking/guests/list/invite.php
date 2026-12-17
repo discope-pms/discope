@@ -114,6 +114,7 @@ $getTemplatePartValueByName = function($parts, $part_name) {
 
 $booking = Booking::id($params['id'])
     ->read([
+        'name',
         'date_from',
         'guest_list_id' => [
             'status'
@@ -126,7 +127,7 @@ $booking = Booking::id($params['id'])
             'email'
         ],
         'center_id' => [
-            'template_category_id'
+            'name'
         ]
     ])
     ->first(true);
@@ -162,6 +163,13 @@ if(empty($params['title']) || empty($params['message'])) {
 
     if(empty($params['title'])) {
         $params['title'] = strip_tags($getTemplatePartValueByName($template['parts_ids'], 'subject'));
+
+        $params['title'] = str_replace('{booking}', $booking['name'], $params['title']);
+        $params['title'] = str_replace('{center}', $booking['center_id']['name'], $params['title']);
+
+        $date_format = Setting::get_value('core', 'locale', 'date_format', 'm/d/Y');
+        $params['title'] = str_replace('{date_from}', date($date_format, $booking['date_from']), $params['title']);
+        $params['title'] = str_replace('{date_to}', date($date_format, $booking['date_to']), $params['title']);
     }
     if(empty($params['message'])) {
         $params['message'] = $getTemplatePartValueByName($template['parts_ids'], 'body');
