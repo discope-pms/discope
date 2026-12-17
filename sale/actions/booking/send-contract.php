@@ -306,9 +306,10 @@ if($guestlist_invite_enabled && !$booking['is_from_channelmanager']) {
         time() + 600,
         'sale_booking_guests_list_invite',
         [
-            'id'    => $params['booking_id'],
-            'email' => $params['recipient_email'],
-            'lang'  => $params['lang']
+            'id'                => $params['booking_id'],
+            'email'             => $params['recipient_email'],
+            'lang'              => $params['lang'],
+            'schedule_reminder' => true
         ]
     );
 }
