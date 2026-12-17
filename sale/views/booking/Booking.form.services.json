@@ -291,7 +291,8 @@
             "route": "/booking/object.id/composition/invite",
             "visible": [
                 ["status", "in", ["confirmed", "validated"]],
-                [true, "=", "env.sale.features.booking.guestlist"]
+                [true, "=", "env.sale.features.booking.guestlist"],
+                ["is_guest_list_completed", "=", false]
             ]
         },
         {

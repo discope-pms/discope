@@ -8,7 +8,7 @@
 use sale\booking\Booking;
 
 [$params, $providers] = eQual::announce([
-    'description'   => "Check whether the guest list has been submitted after the configured reminder delay.",
+    'description'   => 'Check whether the guest list has been submitted after the configured reminder delay, if not a reminder is sent to the customer.',
     'params'        => [
         'id' => [
             'type'          => 'integer',
@@ -34,61 +34,68 @@ use sale\booking\Booking;
 ['context' => $context, 'dispatch' => $dispatch] = $providers;
 
 $booking = Booking::id($params['id'])
-            ->read(['id',
-                    'name',
-                    'center_office_id' => ['id'],
-                    'status',
-                    'customer_id'  => ['partner_identity_id' => ['lang_id' => ['code']]],
-                    'guest_list_id' => ['id', 'status'],
-                    'contacts_ids' => [ 'is_direct_contact',  'email']
-            ])
-            ->first(true);
+    ->read([
+        'center_office_id',
+        'guest_list_id'     => ['status'],
+        'contacts_ids'      => ['is_direct_contact', 'email'],
+        'customer_id'       => ['partner_identity_id' => ['lang_id' => ['code']]]
+    ])
+    ->first(true);
 
 if(!$booking) {
     throw new Exception("unknown_booking", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
-$guest_list = $booking['guest_list_id'];
-if(!$guest_list) {
+if(!$booking['guest_list_id']) {
     throw new Exception("unknown_guest_list", EQ_ERROR_UNKNOWN_OBJECT);
 }
 
 $recipient = [
     'email' => '',
-    'lang' => ''
+    'lang'  => ''
 ];
 
-
-$httpResponse = $context->httpResponse()->status(200);
+$httpResponse = $context->httpResponse();
 
 $result = $booking['id'];
-if ($guest_list['status'] == 'pending'){
+if($booking['guest_list_id']['status'] == 'pending'){
     foreach($booking['contacts_ids'] as $contact) {
-        if ($contact['is_direct_contact']){
-            $recipient['email']= $contact['email'];
+        if($contact['is_direct_contact']) {
+            $recipient['email'] = $contact['email'];
             $recipient['lang'] = $booking['customer_id']['partner_identity_id']['lang_id']['code'];
             break;
         }
     }
+
     if(empty($recipient['email'])) {
-        $dispatch->dispatch('lodging.booking.guest.reminder.failed', 'sale\booking\Booking', $booking['id'], 'important', 'sale_booking_guests_list_check-sent', ['id' => $booking['id']], [], null, $booking['center_office_id']['id']);
-        $httpResponse->status(qn_error_http(EQ_ERROR_MISSING_PARAM));
+        $dispatch->emit(
+            'lodging.booking.guest.reminder.failed',
+            'sale\booking\Booking',
+            $booking['id'],
+            [
+                'severity'      => 'important',
+                'controller'    => 'sale_booking_guests_list_check-submitted',
+                'params'        => ['id' => $booking['id']],
+                'group_id'      => $booking['center_office_id']
+            ]
+        );
+
+        $httpResponse->status(eq_error_http(EQ_ERROR_MISSING_PARAM));
     }
     else {
         $dispatch->cancel('lodging.booking.guest.reminder.failed', 'sale\booking\Booking', $booking['id']);
-        eQual::run('do', 'sale_booking_guests_list_send-remind', [
-                'id'    => $booking['id'],
-                'email' => $recipient['email'],
-                'lang'  => $recipient['lang']
-            ]);
+
+        eQual::run('do', 'sale_booking_guests_list_send-reminder', [
+            'id'    => $booking['id'],
+            'email' => $recipient['email'],
+            'lang'  => $recipient['lang']
+        ]);
     }
-
-
 }
 else {
     $dispatch->cancel('lodging.booking.guest.reminder.failed', 'sale\booking\Booking', $booking['id']);
 }
 
-
-$httpResponse->body($result)
-             ->send();
+$httpResponse
+    ->body($result)
+    ->send();

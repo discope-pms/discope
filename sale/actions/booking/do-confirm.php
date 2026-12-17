@@ -579,6 +579,13 @@ foreach($booking['contacts_ids'] as $contact) {
     }
 }
 
+// handle the fact that the guest list may be invalid
+$guestlist_enabled = Setting::get_value('sale', 'features', 'booking.guestlist', false);
+if($guestlist_enabled) {
+    // set the guest list status from sent to pending if a new group has been added and is missing a guest list entry
+    Booking::id($booking['id'])->do('refresh-guest-list-status');
+}
+
 $context
     ->httpResponse()
     ->status(204)
