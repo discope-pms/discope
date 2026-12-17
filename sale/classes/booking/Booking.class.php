@@ -670,6 +670,13 @@ class Booking extends Model {
                 'description'   => "Resets computed price related fields.",
                 'policies'      => [],
                 'function'      => 'doResetPrices'
+            ],
+
+            'refresh-guest-list-status' => [
+                'description'   => "Checks if the submitted guest list, if any, is still valid. If it isn't, then its status is updated to `pending`.",
+                'help'          => "A guest list must contain at list one entry for each sojourn groups.",
+                'policies'      => [],
+                'function'      => 'doRefreshGuestListStatus'
             ]
         ];
     }
@@ -1701,6 +1708,49 @@ class Booking extends Model {
 
     protected static function doResetPrices($om, $oids) {
         $om->update(self::getType(), $oids, ['total' => null, 'price' => null]);
+    }
+
+    protected static function doRefreshGuestListStatus($self) {
+        $self->read([
+            'guest_list_id' => [
+                'status',
+                'guest_list_items_ids' => [
+                    'booking_line_group_id'
+                ]
+            ],
+            'booking_lines_groups_ids' => [
+                '@domain' => ['group_type', '=', 'sojourn']
+            ]
+        ])
+            ->first();
+
+        foreach($self as $id => $booking) {
+            if(!$booking['guest_list_id'] || $booking['guest_list_id']['status'] !== 'sent') {
+                continue;
+            }
+
+            $groups_ids = [];
+            foreach($booking['booking_lines_groups_ids'] as $group) {
+                $groups_ids[] = $group['id'];
+            }
+
+            $map_submitted_groups_ids = [];
+            foreach($booking['guest_list_id']['guest_list_items_ids'] as $guest_list_item) {
+                $map_submitted_groups_ids[$guest_list_item['booking_line_group_id']] = true;
+            }
+
+            $is_guest_list_valid = true;
+            foreach($groups_ids as $group_id) {
+                if(!isset($map_submitted_groups_ids[$group_id])) {
+                    $is_guest_list_valid = false;
+                    break;
+                }
+            }
+
+            if(!$is_guest_list_valid) {
+                GuestList::id($booking['guest_list_id']['id'])->update(['status' => 'pending']);
+            }
+        }
     }
 
     protected static function onupdateIsInvoiced($om, $oids, $values, $lang) {
