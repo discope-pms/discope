@@ -127,6 +127,9 @@ $booking = Booking::id($params['booking_id'])
         'center_id' => [
             'center_office_id' => ['email_bcc']
         ],
+        'guest_list_id' => [
+            'is_invite_sent'
+        ]
     ])
     ->first(true);
 
@@ -298,8 +301,10 @@ Mail::queue($message, 'sale\booking\Booking', $params['booking_id']);
 
 $guestlist_invite_enabled = Setting::get_value('sale', 'features', 'booking.guestlist', false);
 
+$guestlist_invite_sent = $booking['guest_list_id']['is_invite_sent'] ?? false;
+
 // #memo - this should only be sent to non OTA bookings
-if($guestlist_invite_enabled && !$booking['is_from_channelmanager']) {
+if($guestlist_invite_enabled && !$guestlist_invite_sent && !$booking['is_from_channelmanager']) {
     // schedule a task in 10 minutes to send the guest list encoding invitation
     $cron->schedule(
         "booking.guest.email.send.invite.{$params['booking_id']}",

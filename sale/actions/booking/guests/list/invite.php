@@ -226,6 +226,8 @@ $message
 
 Mail::queue($message, 'sale\booking\Booking', $booking['id']);
 
+GuestList::id($guest_list['id'])->update(['is_invite_sent' => true]);
+
 if($params['schedule_reminder']) {
     $now = time();
     if($booking['date_from'] > $now) {
