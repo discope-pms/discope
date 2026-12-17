@@ -1721,9 +1721,7 @@ class Booking extends Model {
             'booking_lines_groups_ids' => [
                 '@domain' => ['group_type', '=', 'sojourn']
             ]
-        ])
-            ->first();
-
+        ]);
         foreach($self as $id => $booking) {
             if(!$booking['guest_list_id'] || $booking['guest_list_id']['status'] !== 'sent') {
                 continue;
