@@ -26,6 +26,7 @@ class GuestList extends Model {
                 'foreign_object'    => 'sale\booking\Booking',
                 'description'       => 'The booking the guest list relates to.',
                 'onupdate'          => 'onupdateBookingId',
+                'readonly'          => true,
                 'required'          => true
             ],
 
@@ -39,6 +40,12 @@ class GuestList extends Model {
                 'default'           => 'pending'
             ],
 
+            'is_invite_sent' => [
+                'type'              => 'boolean',
+                'description'       => 'Has the guest list invite been sent to the customer.',
+                'default'           => false
+            ],
+
             'guest_list_items_ids' => [
                 'type'              => 'one2many',
                 'foreign_object'    => 'sale\booking\GuestListItem',
@@ -49,10 +56,10 @@ class GuestList extends Model {
         ];
     }
 
-    protected static function onupdateBookingId($om, $oids, $values, $lang) {
-        $lines = $om->read(self::getType(), $oids, ['booking_id'], $lang);
-        foreach($lines as $lid => $line) {
-            Booking::id($line['booking_id'])->update(['guest_list_id' => $lid]);
+    protected static function onupdateBookingId($self) {
+        $self->read(['booking_id']);
+        foreach($self as $id => $guest_list) {
+            Booking::id($guest_list['booking_id'])->update(['guest_list_id' => $id]);
         }
     }
 }
