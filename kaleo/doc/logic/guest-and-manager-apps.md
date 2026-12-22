@@ -1,4 +1,4 @@
-# Apps associees aux reservations
+# Apps associées aux réservations
 
 ## App "Managers" - releves compteurs
 
@@ -10,34 +10,37 @@ Cette page sert donc de point d'entree pour completer ulterieurement :
 - le mode d'encodage;
 - le lien avec les statistiques et la facturation.
 
-## App "Guests List" - fiches d'hebergement
 
-Une application publique permet aux clients d'encoder la liste des participants d'une reservation donnee. Une fois soumise, cette liste alimente la composition d'hebergement de la reservation correspondante.
+URL de l'App: https://kaleo.discope.run/managers
+
+## App "Guests List" - fiches d'hébergement
+
+Une application publique permet aux clients d'encoder la liste des participants d'une réservation donnée. Une fois soumise, cette liste alimente la composition d'hébergement de la réservation correspondante.
 
 ## Fonctionnement
 
-A la confirmation d'une reservation, un email contenant un lien de demande de connexion peut etre envoye a un contact de la reservation.
+A la confirmation d'une réservation, un email contenant un lien de demande de connexion peut être envoyé a un contact de la réservation.
 
 Le flux decrit est le suivant :
 
 - envoi automatique apres le contrat ou envoi manuel;
 - authentification par demande de connexion;
-- acces limite aux emails enregistres pour la reservation;
+- acces limite aux emails enregistres pour la réservation;
 - possibilite d'ajouter d'autres emails autorises depuis l'application;
 - soumission finale de la liste quand elle est complete;
-- export XLS disponible tant que la reservation n'est pas terminee.
+- export XLS disponible tant que la réservation n'est pas terminee.
 
 L'application est pensee pour mobile, tablette et desktop, avec un en-tete rappelant le client, les dates et le centre.
 
-## Securite
+## Securité
 
-La strategie d'acces est passwordless :
+La stratégie d'acces est passwordless :
 
 - lien a usage limite;
 - acces reserve aux emails connus dans Discope;
-- validation prealable de l'adresse email demandee.
+- validation prealable de l'adresse email demandée.
 
-## Completude et validation
+## Complétude et validation
 
 Le pourcentage de completude informe sur l'avancement par rapport au nombre de participants attendu, mais la soumission depend surtout de la presence des donnees obligatoires.
 
@@ -46,8 +49,8 @@ Contraintes metier reprises dans le document source :
 - au moins une personne responsable doit etre identifiee;
 - toutes les lignes creees doivent etre completes;
 - le NISS n'est pas exige pour les moins de 15 ans;
-- les adresses ne sont demandees que pour les responsables.
+- les adresses ne sont demandées que pour les responsables.
 
 ## Import dans la composition
 
-Quand la liste est marquee comme complete, son statut evolue et les donnees sont utilisees pour mettre a jour la composition d'hebergement de la reservation.
+Quand la liste est marquee comme complete, son statut evolue et les donnees sont utilisees pour mettre a jour la composition d'hebergement de la réservation.
