@@ -1311,13 +1311,14 @@ class Booking extends Model {
                     }
                     // all fundings have a due_date in the future
                     else {
-                        $fundings_ids = $om->search(\sale\booking\Funding::getType(), [
-                            ['booking_id', '=', $id],
-                            ['is_paid', '=', true]
-                        ]);
-                        // there is at least one funding marked as paid : mark booking as validated
-                        if($fundings_ids && count($fundings_ids) > 0) {
-                            $om->update(self::getType(), $id, ['status' => 'validated'], $lang);
+                        // read is_paid to ensure its computed value is up to date before checking it
+                        $fundings = $om->read(\sale\booking\Funding::getType(), $booking['fundings_ids'], ['is_paid'], $lang);
+                        foreach($fundings as $funding) {
+                            // there is at least one funding marked as paid : mark booking as validated
+                            if($funding['is_paid']) {
+                                $om->update(self::getType(), $id, ['status' => 'validated'], $lang);
+                                break;
+                            }
                         }
                     }
                 }
