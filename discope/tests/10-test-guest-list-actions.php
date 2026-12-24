@@ -24,6 +24,8 @@ use sale\booking\SojournProductModelRentalUnitAssignement;
 use sale\catalog\Product;
 use sale\customer\CustomerNature;
 
+$with_guest_list = require __DIR__.'/fixtures/with-guest-list.php';
+
 $tests = [
 
     '1001' => [
@@ -56,7 +58,7 @@ $tests = [
             return $guest_list['id'];
         },
 
-        'act' => function ($guest_list_id) {
+        'act' => $with_guest_list(function ($guest_list_id) {
             try {
                 eQual::run('do', 'sale_booking_guests_list_submit', ['id' => $guest_list_id]);
             }
@@ -65,7 +67,7 @@ $tests = [
             }
 
             return $guest_list_id;
-        },
+        }),
 
         'assert' => function ($guest_list_id) {
             $guest_list = GuestList::id($guest_list_id)
@@ -199,7 +201,7 @@ $tests = [
             return $guest_list['id'];
         },
 
-        'act' => function ($guest_list_id) {
+        'act' => $with_guest_list(function ($guest_list_id) {
             try {
                 eQual::run('do', 'sale_booking_guests_list_submit', ['id' => $guest_list_id]);
             }
@@ -208,7 +210,7 @@ $tests = [
             }
 
             return $guest_list_id;
-        },
+        }),
 
         'assert' => function ($guest_list_id) {
             $guest_list = GuestList::id($guest_list_id)
@@ -324,7 +326,7 @@ $tests = [
             return $booking['id'];
         },
 
-        'act' => function ($booking_id) {
+        'act' => $with_guest_list(function ($booking_id) {
             try {
                 eQual::run('do', 'sale_booking_guests_list_invite', [
                     'id'        => $booking_id,
@@ -337,7 +339,7 @@ $tests = [
             }
 
             return $booking_id;
-        },
+        }),
 
         'assert' => function ($booking_id) {
             $mail = Mail::search([

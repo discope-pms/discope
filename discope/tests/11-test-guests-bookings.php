@@ -15,20 +15,22 @@ use sale\booking\BookingType;
 use sale\customer\CustomerNature;
 
 
+$with_guest_list = require __DIR__.'/fixtures/with-guest-list.php';
+
 $tests = [
     '1101' => [
         'description'       =>  'Validate if the guest line exists in the booking return. If the guest line does not exist, it will be created.',
         'arrange'           =>  function () {
 
             $center = Center::id(1)->read(['id'])->first(true);
-            $booking_type = BookingType::search(['name', 'like', '%Tout public%'])->read(['id'])->first(true);
+            $booking_type = BookingType::search(['code', '=', 'TP'])->read(['id'])->first(true);
             $customer_nature = CustomerNature::search(['code', '=', 'IN'])->read(['id'])->first(true);
             $customer_identity = Identity::search(['display_name', '=', 'John DOE'])->read(['id'])->first(true);
 
             return [$center['id'], $booking_type['id'], $customer_nature['id'], $customer_identity['id']];
 
         },
-        'act'               =>  function ($data) {
+        'act'               =>  $with_guest_list(function ($data) {
 
             list($center_id, $booking_type_id, $customer_nature_id, $customer_identity_id) = $data;
 
@@ -71,7 +73,7 @@ $tests = [
             $booking = eQual::run('get', 'sale_booking_guests_booking', ['id' => $booking['id']]);
 
             return $booking['guest_list_id'];
-        },
+        }),
         'assert'            =>  function ($guest_list_id) {
 
             return (isset($guest_list_id));

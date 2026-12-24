@@ -15,20 +15,22 @@ use sale\booking\GuestListItem;
 use sale\customer\CustomerNature;
 
 
+$with_guest_list = require __DIR__.'/fixtures/with-guest-list.php';
+
 $tests = [
     '1201' => [
         'description'       =>  'Validate create an empty guest list item based on the guest list ID.',
         'arrange'           =>  function () {
 
             $center = Center::id(1)->read(['id'])->first(true);
-            $booking_type = BookingType::search(['name', 'like', '%Tout public%'])->read(['id'])->first(true);
+            $booking_type = BookingType::search(['code', '=', 'TP'])->read(['id'])->first(true);
             $customer_nature = CustomerNature::search(['code', '=', 'IN'])->read(['id'])->first(true);
             $customer_identity = Identity::search(['display_name', '=', 'John DOE'])->read(['id'])->first(true);
 
             return [$center['id'], $booking_type['id'], $customer_nature['id'], $customer_identity['id']];
 
         },
-        'act'               =>  function ($data) {
+        'act'               =>  $with_guest_list(function ($data) {
 
             list($center_id, $booking_type_id, $customer_nature_id, $customer_identity_id) = $data;
 
@@ -67,7 +69,7 @@ $tests = [
             ]);
 
             return $guest_list['id'];
-        },
+        }),
         'assert'            =>  function ($guest_list_id) {
 
             $guest_list_item = GuestListItem::search(['guest_list_id' , '=' , $guest_list_id])
@@ -99,14 +101,14 @@ $tests = [
         'arrange'           =>  function () {
 
             $center = Center::id(1)->read(['id'])->first(true);
-            $booking_type = BookingType::search(['name', 'like', '%Tout public%'])->read(['id'])->first(true);
+            $booking_type = BookingType::search(['code', '=', 'TP'])->read(['id'])->first(true);
             $customer_nature = CustomerNature::search(['code', '=', 'IN'])->read(['id'])->first(true);
             $customer_identity = Identity::search(['display_name', '=', 'John DOE'])->read(['id'])->first(true);
 
             return [$center['id'], $booking_type['id'], $customer_nature['id'], $customer_identity['id']];
 
         },
-        'act'               =>  function ($data) {
+        'act'               =>  $with_guest_list(function ($data) {
 
             list($center_id, $booking_type_id, $customer_nature_id, $customer_identity_id) = $data;
 
@@ -153,7 +155,7 @@ $tests = [
             ]);
 
             return $guest_list_item;
-        },
+        }),
         'assert'            =>  function ($guest_list_item) {
 
             $guest_list = GuestList::id($guest_list_item['guest_list_id'])
@@ -189,14 +191,14 @@ $tests = [
         'arrange'           =>  function () {
 
             $center = Center::id(1)->read(['id'])->first(true);
-            $booking_type = BookingType::search(['name', 'like', '%Tout public%'])->read(['id'])->first(true);
+            $booking_type = BookingType::search(['code', '=', 'TP'])->read(['id'])->first(true);
             $customer_nature = CustomerNature::search(['code', '=', 'IN'])->read(['id'])->first(true);
             $customer_identity = Identity::search(['display_name', '=', 'John DOE'])->read(['id'])->first(true);
 
             return [$center['id'], $booking_type['id'], $customer_nature['id'], $customer_identity['id']];
 
         },
-        'act'               =>  function ($data) {
+        'act'               =>  $with_guest_list(function ($data) {
 
             list($center_id, $booking_type_id, $customer_nature_id, $customer_identity_id) = $data;
 
@@ -262,7 +264,7 @@ $tests = [
             eQual::run('do', 'sale_booking_guests_listitem_update', $params);
 
             return $guest_list_item['id'];
-        },
+        }),
         'assert'            =>  function ($guest_list_item_id) {
 
             $guest_list_item = GuestListItem::id($guest_list_item_id)
