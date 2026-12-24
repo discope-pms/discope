@@ -7,6 +7,7 @@
 
 use communication\Template;
 use core\Mail;
+use discope\setting\Setting;
 use equal\email\EmailMessage;
 use sale\booking\Booking;
 
@@ -41,6 +42,14 @@ use sale\booking\Booking;
  * @var \equal\php\Context $context
  */
 ['context' => $context] = $providers;
+
+if(
+    !Setting::get_value('sale', 'features', 'booking.guestlist', false)
+    || !Setting::get_value('sale', 'features', 'booking.guestlist.remind_auto', true)
+) {
+    $context->httpResponse()->status(204)->send();
+    return;
+}
 
 $booking = Booking::id($params['id'])
     ->read([

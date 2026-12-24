@@ -5,6 +5,7 @@
     License: GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
+use discope\setting\Setting;
 use sale\booking\Booking;
 
 [$params, $providers] = eQual::announce([
@@ -32,6 +33,15 @@ use sale\booking\Booking;
  * @var \equal\dispatch\Dispatcher  $dispatch
  */
 ['context' => $context, 'dispatch' => $dispatch] = $providers;
+
+if(
+    !Setting::get_value('sale', 'features', 'booking.guestlist', false)
+    || !Setting::get_value('sale', 'features', 'booking.guestlist.remind_auto', true)
+) {
+    $dispatch->cancel('lodging.booking.guest.reminder.failed', 'sale\booking\Booking', $params['id']);
+    $context->httpResponse()->status(204)->send();
+    return;
+}
 
 $booking = Booking::id($params['id'])
     ->read([

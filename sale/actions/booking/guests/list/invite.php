@@ -18,7 +18,7 @@ use sale\booking\GuestList;
     'params'        => [
         'id' => [
             'type'              => 'many2one',
-            'foreign_object'    => 'sale\booking\GuestList',
+            'foreign_object'    => 'sale\booking\Booking',
             'description'       => 'Identifier of the targeted booking.',
             'required'          => true
         ],
@@ -66,6 +66,11 @@ use sale\booking\GuestList;
  * @var \equal\cron\Scheduler   $cron
  */
 ['context' => $context, 'cron' => $cron] = $providers;
+
+if(!Setting::get_value('sale', 'features', 'booking.guestlist', false)) {
+    $context->httpResponse()->status(204)->send();
+    return;
+}
 
 /**
  * Methods
@@ -236,7 +241,7 @@ Mail::queue($message, 'sale\booking\Booking', $booking['id']);
 
 GuestList::id($guest_list['id'])->update(['is_invite_sent' => true]);
 
-if($params['schedule_reminder']) {
+if($params['schedule_reminder'] && Setting::get_value('sale', 'features', 'booking.guestlist.remind_auto', true)) {
     $now = time();
     if($booking['date_from'] > $now) {
         $remind_delay = max(0, (int) Setting::get_value('sale', 'features', 'booking.guestlist.remind_delay', 10));

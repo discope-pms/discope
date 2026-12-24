@@ -7,6 +7,7 @@
 
 use communication\Template;
 use core\Mail;
+use discope\setting\Setting;
 use equal\email\EmailMessage;
 use sale\booking\Booking;
 
@@ -47,6 +48,10 @@ use sale\booking\Booking;
  * @var \equal\auth\AuthenticationManager   $auth
  */
 ['context' => $context, 'auth' => $auth] = $providers;
+
+if(!Setting::get_value('sale', 'features', 'booking.guestlist', false)) {
+    throw new Exception('not_allowed', EQ_ERROR_NOT_ALLOWED);
+}
 
 $booking = Booking::id($params['booking_id'])
     ->read([

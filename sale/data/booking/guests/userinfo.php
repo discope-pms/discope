@@ -5,6 +5,7 @@
     License: GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
+use discope\setting\Setting;
 use sale\booking\Booking;
 
 [$params, $providers] = eQual::announce([
@@ -27,6 +28,10 @@ use sale\booking\Booking;
  * @var \equal\auth\AuthenticationManager   $auth
  */
 ['context' => $context, 'auth' => $auth] = $providers;
+
+if(!Setting::get_value('sale', 'features', 'booking.guestlist', false)) {
+    throw new Exception('not_allowed', EQ_ERROR_NOT_ALLOWED);
+}
 
 $request = $context->getHttpRequest();
 $jwt = $request->cookie('guest_access_token');

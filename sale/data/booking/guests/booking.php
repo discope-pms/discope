@@ -5,6 +5,7 @@
     License: GNU AGPL 3 license <http://www.gnu.org/licenses/>
 */
 
+use discope\setting\Setting;
 use sale\booking\Booking;
 use sale\booking\GuestList;
 
@@ -34,6 +35,10 @@ use sale\booking\GuestList;
  * @var \equal\auth\AuthenticationManager   $auth
  */
 ['context' => $context, 'auth' => $auth] = $providers;
+
+if(!Setting::get_value('sale', 'features', 'booking.guestlist', false)) {
+    throw new Exception('not_allowed', EQ_ERROR_NOT_ALLOWED);
+}
 
 $current_user_id = $auth->userId();
 if($current_user_id != EQ_ROOT_USER_ID) {
