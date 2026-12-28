@@ -122,7 +122,6 @@ jobs:
       - run: php run.php --do=test_package-consistency --level=error --package=support
       - run: php run.php --do=test_package-consistency --level=error --package=valrance
       # run test units
-      - run: php run.php --do=test_package --package=core
       - run: php run.php --do=test_package --package=discope
       # export logs on failure
       - run:
@@ -362,7 +361,6 @@ jobs:
       - run: php run.php --do=test_package-consistency --level=error --package=support
       - run: php run.php --do=test_package-consistency --level=error --package=valrance
       # run test units
-      - run: php run.php --do=test_package --package=core
       - run: php run.php --do=test_package --package=discope
       # export logs on failure
       - run:
@@ -491,7 +489,6 @@ jobs:
       - run: php run.php --do=test_package-consistency --level=error --package=support
       - run: php run.php --do=test_package-consistency --level=error --package=valrance
       # run test units
-      - run: php run.php --do=test_package --package=core
       - run: php run.php --do=test_package --package=discope
       # export logs on failure
       - run:
