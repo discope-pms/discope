@@ -985,6 +985,7 @@ try {
                         try {
                             // re-create consumptions (if any, previous consumptions from option-quote reverting, will be removed)
                             $orm->callonce(Booking::getType(), 'createConsumptions', $booking['id']);
+                            // Intentional OTA path: keep the secured update so transition policies and hooks are bypassed.
                             Booking::id($booking['id'])->update(['status' => 'option']);
                             eQual::run('do', 'sale_booking_do-confirm', ['id' => $booking['id'], 'instant_payment' => true]);
                             // #memo - since there is a delay between 2 sync (during which availability might be impacted) we need to set back the channelmanager availabilities
