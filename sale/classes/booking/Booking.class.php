@@ -13,6 +13,7 @@ use discope\setting\Setting;
 use equal\data\DataFormatter;
 use equal\orm\Model;
 use identity\Center;
+use sale\booking\channelmanager\RoomType;
 use sale\customer\Customer;
 use sale\customer\CustomerNature;
 
@@ -630,6 +631,95 @@ class Booking extends Model {
         ];
     }
 
+    protected static function policyHasOptionCustomer($self): array {
+        $self->read(['customer_id', 'customer_identity_id']);
+        foreach($self as $booking) {
+            if(!$booking['customer_id'] && !$booking['customer_identity_id']) {
+                return ['customer_id' => ['missing_mandatory' => 'Customer is mandatory.']];
+            }
+        }
+
+        return [];
+    }
+
+    protected static function policyHasOptionProducts($self): array {
+        $self->read(['booking_lines_ids' => ['product_id']]);
+        foreach($self as $booking) {
+            foreach($booking['booking_lines_ids'] as $line) {
+                if(!$line['product_id']) {
+                    return ['status' => ['undefined_product_id' => 'Status cannot be updated if a booking line has no product.']];
+                }
+            }
+        }
+
+        return [];
+    }
+
+    protected static function policyHasNoBlockingOptionAlerts($self): array {
+        $alert_error_map = [
+            'lodging.booking.ages_assignment'          => 'invalid_booking',
+            'lodging.booking.mealprefs_assignment'     => 'invalid_booking',
+            'lodging.booking.rental_units_assignment'  => 'invalid_booking',
+            'lodging.booking.empty'                    => 'empty_booking',
+            'lodging.booking.overbooking'              => 'overbooking_detected',
+            'lodging.booking.sojourns_accomodations'   => 'invalid_accommodation_detected'
+        ];
+
+        $messages = Message::search([
+                ['object_class', '=', self::getType()],
+                ['object_id', 'in', $self->ids()]
+            ])
+            ->read(['message_model_id' => ['name']]);
+
+        $active_alerts = [];
+        foreach($messages as $message) {
+            $message_model_name = $message['message_model_id']['name'] ?? null;
+            if(isset($alert_error_map[$message_model_name])) {
+                $active_alerts[$message_model_name] = true;
+            }
+        }
+
+        foreach($alert_error_map as $message_model_name => $error) {
+            if(isset($active_alerts[$message_model_name])) {
+                return ['status' => [$error => 'The booking has a blocking alert.']];
+            }
+        }
+
+        return [];
+    }
+
+    protected static function policyHasStatusForSync($self): array {
+        $self->read(['status']);
+        foreach($self as $booking) {
+            if(!$booking['status']) {
+                return ['status' => ['missing_status' => 'Booking status is required.']];
+            }
+        }
+
+        return [];
+    }
+
+    public static function getPolicies(): array {
+        return [
+            'has_option_customer' => [
+                'description'   => 'Checks whether the booking has a customer.',
+                'function'      => 'policyHasOptionCustomer'
+            ],
+            'has_option_products' => [
+                'description'   => 'Checks whether every booking line has a product.',
+                'function'      => 'policyHasOptionProducts'
+            ],
+            'has_no_blocking_option_alerts' => [
+                'description'   => 'Checks whether the booking has no alert blocking the option transition.',
+                'function'      => 'policyHasNoBlockingOptionAlerts'
+            ],
+            'has_status_for_sync' => [
+                'description'   => 'Checks whether status-dependent side effects can be synchronized.',
+                'function'      => 'policyHasStatusForSync'
+            ]
+        ];
+    }
+
     public static function getActions(): array {
         return [
             'import_contacts' => [
@@ -677,6 +767,147 @@ class Booking extends Model {
                 'help'          => "A guest list must contain at list one entry for each sojourn groups.",
                 'policies'      => [],
                 'function'      => 'doRefreshGuestListStatus'
+            ],
+
+            'sync_status_side_effects' => [
+                'description'   => 'Synchronizes behavior triggered by a booking status change.',
+                'policies'      => ['has_status_for_sync'],
+                'function'      => 'doSyncStatusSideEffects'
+            ]
+        ];
+    }
+
+    protected static function onbeforeOption($self, $orm, $dispatch, $cron, $values=[]) {
+        $days_expiry_value = $values['days_expiry']
+            ?? Setting::get_value('sale', 'features', 'option.validity_delay', 10);
+        $no_expiry = $values['no_expiry'] ?? false;
+        $free_rental_units = $values['free_rental_units'] ?? false;
+
+        $self->read([
+            'is_price_tbc',
+            'date_from',
+            'type_id' => ['days_expiry_option']
+        ]);
+
+        foreach($self as $id => $booking) {
+            $remaining_days = (int) floor(($booking['date_from'] - time()) / (60 * 60 * 24));
+            $days_expiry = min($remaining_days, $days_expiry_value);
+
+            if($days_expiry_value == 10 && isset($booking['type_id']['days_expiry_option'])) {
+                $days_expiry = min($remaining_days, $booking['type_id']['days_expiry_option']);
+            }
+
+            // Re-create consumptions so the option blocks its assigned rental units.
+            $orm->call(Booking::getType(), 'createConsumptions', $id);
+
+            $dispatch->cancel('lodging.booking.quote.blocking', Booking::getType(), $id);
+            $cron->cancel("booking.option.deprecation.{$id}");
+            $cron->cancel("booking.option.reminder.{$id}");
+            $cron->cancel("booking.quote.reminder.{$id}");
+
+            if($no_expiry || $booking['is_price_tbc']) {
+                Booking::id($id)->update(['is_noexpiry' => true]);
+                continue;
+            }
+
+            $date_expiry = strtotime(date('Y-m-d', strtotime(" +{$days_expiry} days")));
+            Booking::id($id)->update([
+                'is_noexpiry' => false,
+                'date_expiry' => $date_expiry
+            ]);
+
+            $cron->schedule(
+                "booking.option.deprecation.{$id}",
+                time() + $days_expiry * 86400,
+                'sale_booking_update-booking',
+                [
+                    'id'                    => $id,
+                    'free_rental_units'     => $free_rental_units,
+                    'expected_date_expiry'  => $date_expiry
+                ]
+            );
+        }
+    }
+
+    protected static function onafterOption($self, $cron) {
+        $self->do('sync_status_side_effects');
+
+        foreach($self as $id => $booking) {
+            \eQual::run('do', 'sale_booking_check-consistency', ['id' => $id]);
+
+            $channelmanager_enabled = Setting::get_value('sale', 'features', 'booking.channel_manager', false);
+            if(!$channelmanager_enabled) {
+                continue;
+            }
+
+            $booking = Booking::id($id)
+                ->read([
+                    'date_from',
+                    'date_to',
+                    'consumptions_ids'          => ['is_accomodation', 'rental_unit_id'],
+                    'booking_lines_groups_ids'  => ['extref_room_type_id']
+                ])
+                ->first(true);
+
+            $map_rental_units_ids = [];
+            foreach($booking['consumptions_ids'] as $consumption) {
+                if($consumption['is_accomodation']) {
+                    $map_rental_units_ids[$consumption['rental_unit_id']] = true;
+                }
+            }
+
+            $map_extref_room_type_ids = [];
+            foreach($booking['booking_lines_groups_ids'] as $group) {
+                if($group['extref_room_type_id'] !== null) {
+                    $map_extref_room_type_ids[$group['extref_room_type_id']] = true;
+                }
+            }
+
+            if(count($map_extref_room_type_ids)) {
+                $room_types = RoomType::search(['extref_room_type_id', 'in', array_keys($map_extref_room_type_ids)])
+                    ->read(['rental_units_ids']);
+
+                foreach($room_types as $room_type) {
+                    foreach($room_type['rental_units_ids'] as $rental_unit_id) {
+                        $map_rental_units_ids[$rental_unit_id] = true;
+                    }
+                }
+            }
+
+            if(count($map_rental_units_ids)) {
+                $cron->schedule(
+                    "channelmanager.check-contingencies.{$id}",
+                    time(),
+                    'sale_booking_check-contingencies',
+                    [
+                        'date_from'         => date('c', $booking['date_from']),
+                        'date_to'           => date('c', $booking['date_to']),
+                        'rental_units_ids'  => array_keys($map_rental_units_ids)
+                    ]
+                );
+            }
+        }
+    }
+
+    public static function getWorkflow(): array {
+        return [
+            'quote' => [
+                'description' => 'The booking is just informative: nothing has been booked in the planning.',
+                'transitions' => [
+                    'option' => [
+                        'status'    => 'option',
+                        'policies'  => [
+                            'has_option_customer',
+                            'has_option_products',
+                            'has_no_blocking_option_alerts'
+                        ],
+                        'onbefore'  => 'onbeforeOption',
+                        'onafter'   => 'onafterOption'
+                    ]
+                ]
+            ],
+            'option' => [
+                'description' => 'The booking has been placed in the planning for a limited period.'
             ]
         ];
     }
@@ -1356,35 +1587,8 @@ class Booking extends Model {
         $self->do('reset-prices');
     }
 
-    /**
-     * Maintain sync of has_contract flag and with customer count_booking_12 and count_booking_24
-     */
-    protected static function onupdateStatus($om, $ids, $values, $lang) {
-        $bookings = $om->read(self::getType(), $ids, ['status', 'customer_id'], $lang);
-        if($bookings > 0) {
-            foreach($bookings as $id => $booking) {
-                if($booking['status'] == 'confirmed') {
-                    $om->update(self::getType(), $id, ['has_contract' => true], $lang);
-                }
-
-                $loyalty_points_feature = Setting::get_value('sale', 'features', 'booking.loyalty_points', false);
-
-                if($loyalty_points_feature) {
-                    $bookingPoint = BookingPoint::search(['booking_id', '=', $id])->read(['id', 'booking_apply_id'])->first();
-
-                    if(!$bookingPoint) {
-                        $bookingPoint = BookingPoint::create(['booking_id' => $id])->read(['id', 'booking_apply_id'])->first();
-                    }
-
-                    if(!isset($bookingPoint['booking_apply_id'])) {
-                        // call a refresh
-                        BookingPoint::id($bookingPoint['id'])->do('refresh_points');
-                    }
-                }
-
-                \eQual::run('do', 'sale_booking_followup_generate-task-status-change', ['booking_id' => $id]);
-            }
-        }
+    protected static function onupdateStatus($self) {
+        $self->do('sync_status_side_effects');
     }
 
     /**
@@ -1750,6 +1954,34 @@ class Booking extends Model {
             if(!$is_guest_list_valid) {
                 GuestList::id($booking['guest_list_id']['id'])->update(['status' => 'pending']);
             }
+        }
+    }
+
+    protected static function doSyncStatusSideEffects($self) {
+        $self->read(['status']);
+        foreach($self as $id => $booking) {
+            if($booking['status'] === 'confirmed') {
+                Booking::id($id)->update(['has_contract' => true]);
+            }
+
+            $loyalty_points_feature = Setting::get_value('sale', 'features', 'booking.loyalty_points', false);
+            if($loyalty_points_feature) {
+                $booking_point = BookingPoint::search(['booking_id', '=', $id])
+                    ->read(['id', 'booking_apply_id'])
+                    ->first();
+
+                if(!$booking_point) {
+                    $booking_point = BookingPoint::create(['booking_id' => $id])
+                        ->read(['id', 'booking_apply_id'])
+                        ->first();
+                }
+
+                if(!isset($booking_point['booking_apply_id'])) {
+                    BookingPoint::id($booking_point['id'])->do('refresh_points');
+                }
+            }
+
+            \eQual::run('do', 'sale_booking_followup_generate-task-status-change', ['booking_id' => $id]);
         }
     }
 

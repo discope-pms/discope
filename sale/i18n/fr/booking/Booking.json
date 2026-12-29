@@ -983,7 +983,12 @@
         },
         "status": {
             "non_editable": "Le statut de la réservation ne permet pas son édition.",
-            "undefined_product_id": "La statut ne peut être modifié si un produit n'est pas défini."
+            "undefined_product_id": "Le statut ne peut être modifié si un produit n'est pas défini.",
+            "invalid_booking": "Réservation invalide.",
+            "invalid_accommodation_detected": "Assignation invalide détectée.",
+            "empty_booking": "Réservation vide.",
+            "overbooking_detected": "Surbooking détecté.",
+            "missing_status": "Le statut de la réservation est obligatoire."
         },
         "errors": {
             "overbooking_detected": "Surbooking détecté"
