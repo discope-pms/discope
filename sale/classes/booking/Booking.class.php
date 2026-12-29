@@ -903,11 +903,160 @@ class Booking extends Model {
                         ],
                         'onbefore'  => 'onbeforeOption',
                         'onafter'   => 'onafterOption'
+                    ],
+                    /*
+                    'cancel' => [
+                        'status' => 'cancelled'
                     ]
+                    */
                 ]
             ],
             'option' => [
-                'description' => 'The booking has been placed in the planning for a limited period.'
+                'description' => 'The booking has been placed in the planning for a limited period.',
+                /*
+                'transitions' => [
+                    'quote' => [
+                        'status' => 'quote'
+                    ],
+                    'confirm' => [
+                        'status' => 'confirmed'
+                    ],
+                    'cancel_with_fee' => [
+                        'status' => 'checkedout'
+                    ],
+                    'cancel' => [
+                        'status' => 'cancelled'
+                    ]
+                ]
+                */
+            ],
+            'confirmed' => [
+                'description' => 'The booking has been placed in the planning without time limit.',
+                /*
+                'transitions' => [
+                    'quote' => [
+                        'status' => 'quote'
+                    ],
+                    'validate' => [
+                        'status' => 'validated'
+                    ],
+                    'checkin' => [
+                        'status' => 'checkedin'
+                    ],
+                    'cancel_with_fee' => [
+                        'status' => 'checkedout'
+                    ],
+                    'cancel' => [
+                        'status' => 'cancelled'
+                    ]
+                ]
+                */
+            ],
+            'validated' => [
+                'description' => 'The booking is validated: the contract is signed and first installment has been received.',
+                /*
+                'transitions' => [
+                    'quote' => [
+                        'status' => 'quote'
+                    ],
+                    'checkin' => [
+                        'status' => 'checkedin'
+                    ],
+                    'cancel_with_fee' => [
+                        'status' => 'checkedout'
+                    ],
+                    'cancel' => [
+                        'status' => 'cancelled'
+                    ]
+                ]
+                */
+            ],
+            'checkedin' => [
+                'description' => 'The guest is currently occupying the booked rental unit.',
+                /*
+                'transitions' => [
+                    'quote' => [
+                        'status' => 'quote'
+                    ],
+                    'checkout' => [
+                        'status' => 'checkedout'
+                    ],
+                    'cancel_with_fee' => [
+                        'status' => 'checkedout'
+                    ],
+                    'cancel' => [
+                        'status' => 'cancelled'
+                    ]
+                ]
+                */
+            ],
+            'checkedout' => [
+                'description' => 'The guest has left the booked rental unit.',
+                /*
+                'transitions' => [
+                    'quote' => [
+                        'status' => 'quote'
+                    ],
+                    'proforma' => [
+                        'status' => 'proforma'
+                    ],
+                    'cancel' => [
+                        'status' => 'cancelled'
+                    ]
+                ]
+                */
+            ],
+            'proforma' => [
+                'description' => 'The balance invoice has been created but not emitted yet.',
+                /*
+                'transitions' => [
+                    'invoice' => [
+                        'status' => 'invoiced'
+                    ]
+                ]
+                */
+            ],
+            'invoiced' => [
+                'description' => 'The balance invoice has been emitted.',
+                /*
+                'transitions' => [
+                    'debit' => [
+                        'status' => 'debit_balance'
+                    ],
+                    'credit' => [
+                        'status' => 'credit_balance'
+                    ],
+                    'balance' => [
+                        'status' => 'balanced'
+                    ]
+                ]
+                */
+            ],
+            'debit_balance' => [
+                'description' => 'The customer still has to pay something.',
+                /*
+                'transitions' => [
+                    'balance' => [
+                        'status' => 'balanced'
+                    ]
+                ]
+                */
+            ],
+            'credit_balance' => [
+                'description' => 'A reimbursement to customer is required.',
+                /*
+                'transitions' => [
+                    'balance' => [
+                        'status' => 'balanced'
+                    ]
+                ]
+                */
+            ],
+            'balanced' => [
+                'description' => 'The booking is over and balance is cleared.'
+            ],
+            'cancelled' => [
+                'description' => 'The booking is over because cancelled without fees, nothing to invoice to customer.'
             ]
         ];
     }
